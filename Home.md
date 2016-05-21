@@ -5,7 +5,8 @@
 
 ## Documentation Table of Contents
 
-* Main README file
-* JPF Inspector User guide
-* Internal Documentation
+* [Main README file](https://github.com/Soothsilver/gsoc-inspector/blob/master/README.md)
+* [JPF Inspector User guide](https://github.com/Soothsilver/gsoc-inspector/blob/master/documentation/md/userguide.md)
+* *Internal Documentation*
   * JPF Startup sequence
+  * [Migration from JPF6 to JPF8](Migration)
