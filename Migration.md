@@ -1,3 +1,5 @@
+This page details changed made in 2016 to make JPF Inspector work with JPF8.
+
 ## Background
 
 Development of this tool started in the scope of the  [Google Summer of Code](http://socghop.appspot.com) program in 2010 and continued in 2011 by the then-student [Pavel Jančík](http://d3s.mff.cuni.cz/~jancik/)  and the mentor [Pavel Parízek](http://d3s.mff.cuni.cz/people/parizek/). Some modifications have been made since then but the tool was largely abandoned.
