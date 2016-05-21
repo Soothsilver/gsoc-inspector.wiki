@@ -8,5 +8,5 @@
 * [Main README file](https://github.com/Soothsilver/gsoc-inspector/blob/master/README.md)
 * [JPF Inspector User guide](https://github.com/Soothsilver/gsoc-inspector/blob/master/documentation/md/userguide.md)
 * *Internal Documentation*
-  * JPF Startup sequence
+  * [JPF Startup sequence](JPF Startup)
   * [Migration from JPF6 to JPF8](Migration)
