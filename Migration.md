@@ -27,6 +27,8 @@ These items caused the old Inspector codebase to be incompilable against JPF8.
   * Not yet solved.
 * Testing now works differently.
   * Not yet solved.
+* Running JPF Inspector triggers classpath warnings. Apparently, the path to files is mangled inside JPF, colons replaced by semicolons and new string added? Something is going on.
+  * Not yet solved.
 
 ## Regression testing
 
