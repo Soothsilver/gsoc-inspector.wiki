@@ -32,6 +32,10 @@ These items caused the old Inspector codebase to be incompilable against JPF8.
 * Running JPF Inspector triggers classpath warnings. Apparently, the path to files is mangled inside JPF, colons replaced by semicolons and new string added? Something is going on.
   * Not yet solved.
 
+## Java version
+
+Previously, JPF Inspector ran under Java 6. Now, it runs with Java 8 and is no longer compatible with earlier versions of Java.
+
 ## Regression testing
 
 At start of the 2016 update, there was a number of use cases prepared and also some automated tests. After the first compilation of the Inspector under JPF8, no use case was successful and the tests all failed.
