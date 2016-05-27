@@ -23,9 +23,16 @@ The `help` command lists possible commands you can use. It does not print full d
 Syntax: `quit` or `exit`
 
 The `quit` command terminates the running system process via a `System.exit(0)` call. This will close the Inspector, the shell and the running JPF instance non-gracefully.
+### print
+Syntax: `print [expression]`
+
+Prints the value of the given expression. See [[Expression syntax]] for details.
+
+TODO: add the expression syntax here also.
+
 ## Breakpoint-related commands
 ### create breakpoint
-Syntax:
+Syntax: 
 ```
 create breakpoint [property1, property2, ...] [hit condition]
 cr bp [property1, property2, ...] [hit condition]
@@ -44,6 +51,7 @@ You may set zero or more properties for each breakpoint. A single property may n
   * `hit_count < [maximum]` will trigger if the breakpoint was hit less than `maximum` times.
   * You may also use `hc` instead of `hit_count`.
   * `[minimum] <= hc <= [maximum]` will trigger if the breakpoint was hit at least `minimum` and at most `maximum` times. Other combinations of operators are also possible. Only `<=` and `<` are valid operators.
+  * This hit count checks considers the path hit count only.
 
 Examples:
 ```
