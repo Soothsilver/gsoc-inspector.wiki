@@ -4,6 +4,7 @@ Some commands and keywords may be written in several different ways. For example
 * `create bp`
 * `cr breakpoint`
 * `cr bp`.
+
 When such abbreviations are possible for a command, they are listed on a second line in the syntax description in their abbreviated form. Not all possible combinations are written out in this document but all possible abbreviations are mentioned.
 
 ## Informational commands
@@ -23,6 +24,7 @@ Syntax:
 create breakpoint [property1, property2, ...] [hit condition]
 cr bp [property1, property2, ...] [hit condition]
 ```
-Creates a new breakpoint with the specified properties that suspends the system under test when the specified `hit condition` becomes true. See [Hit Condition Expression Syntax] for details on how to specify a breakpoint's hit condition.
+Creates a new breakpoint with the specified properties that suspends the system under test when the specified `hit condition` becomes true. See [[Hit Condition Expression Syntax]] for details on how to specify a breakpoint's hit condition.
+
 TODO: add possible properties here.
 
