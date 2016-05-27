@@ -1,0 +1,4 @@
+## Miscellaneous
+JPF Inspector is launched through the `jpf-shell` module which starts `JPF` only once the VerifyCommand is executed. This happens when the user clicks the 'Verify' button in the shell or, if using the Inspector, when the user executes the `run` command.
+
+Until then, the JPF is not initialized. As a side effect, its logging features are not initialized, which is why we have to set log levels on our own in the Inspector, without depending on JPF config's initialization. This does have undesirable side-effects, though - our initialization is duplicated and not as thorough, so maybe in the future it would be beneficial to somehow trigger JPF's logging system's initialization from the Inspector or, better yet, from the shell.
