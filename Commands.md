@@ -129,38 +129,35 @@ Deletes the breakpoint with the specified identification number. You may learn i
 ### choice_generators select *
 ### choice_generators select [id]
 ## Recording commands
+JPF Inspector allows you to save (record) all commands executed in the current session into a file and replay (re-execute) them later in a batch manner. Recording starts automatically when JPF Inspector starts up and cannot be stopped. Only commands are recorded, not their results, so if configuration changes between the time you recorded a session and between the time you replay it, the results may change as well.
 ### record clear
 Syntax:
 ```
 record clear
 rec clear
 ```
-
-TODO
+Clears all recorded commands from memory and reinitializes the recorder system as though it just started up again.
 ### record print
 Syntax:
 ```
 record print
 rec print
 ```
-
-TODO
+Prints all recorded information to the console. The output may contain certain "special commands" with the prefix `callback_` that cannot be used directly by the user (TODO explain). The printed information is the same information that will be written to a file with the command `record save`.
 ### record save
 Syntax:
 ```
-record save
-rec save
+record save [filename]
+rec save [filename]
 ```
-
-TODO
+Saves all recorded information to the specified file. The filename may contain spaces. 
 ### record execute
 Syntax:
 ```
-record execute
-rec ex
+record execute [filename]
+rec ex [filename]
 ```
-
-TODO
+Loads a recording from the file named [filename] and replays them (executes them) immediately. When all recorded commands are executed, the `record execute` command returns. Some commands, however, are not replayed: the `record save` command is not replayed so that we won't overwrite the recording we are currently replaying; and the `record execute` command is not replayed to avoid infinite loops.
 ## Assertion-related commands
 ### assertions enable
 Not yet implemented.
