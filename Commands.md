@@ -26,14 +26,47 @@ Syntax: `print [expression]`
 Prints the value of the given expression. See [[Expression syntax]] for details.
 
 TODO: add the expression syntax here also.
+### thread
+Syntax:
+```
+thread
+thread [id]
+ti
+ti [id]
+```
+
+TODO
+###  thread_pc
+Syntax:
+```
+thread_pc
+thread_pc [id]
+thpc
+thpc [id]
+```
+
+TODO
+###
 ## Execution commands
 ### quit
 Syntax: `quit` or `exit`
 
 The `quit` command terminates the running system process via a `System.exit(0)` call. This will close the Inspector, the shell and the running JPF instance non-gracefully.
 ### run
+Syntax: `run`
+
+TODO
 ### continue
+Syntax: `continue` or `cont`
+
+TODO
 ### break
+Syntax: `break`
+
+TODO
+### set
+
+TODO
 ## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
@@ -80,9 +113,62 @@ del bp [identification number]
 ```
 Deletes the breakpoint with the specified identification number. You may learn identification numbers of breakpoints by using the `show breakpoint` command. Deleting a breakpoint will _not_ change the identification numbers of other breakpoints.
 ## Single-stepping-related commands
+### step_instruction
+### step_over
+### step_in
+### step_out
+### step_transition
+### back_step_instruction
+### back_step_over
+### back_step_in
+### back_step_out
+### back_step_transition
 ## Choice generator-related commands
+### used choice_generators
+### enable/disable ask/print data/all/scheduling choice_generators
+### choice_generators select *
+### choice_generators select [id]
 ## Recording commands
-## Assertion-related commands
+### record clear
+Syntax:
+```
+record clear
+rec clear
+```
 
-# Todo
-Callbacks.
+TODO
+### record print
+Syntax:
+```
+record print
+rec print
+```
+
+TODO
+### record save
+Syntax:
+```
+record save
+rec save
+```
+
+TODO
+### record execute
+Syntax:
+```
+record execute
+rec ex
+```
+
+TODO
+## Assertion-related commands
+### assertions enable
+Not yet implemented.
+### assertions disable
+Not yet implemented.
+### assert
+Syntax: `assert [filename:line] [hit condition]`
+
+TODO
+## Undocumented commands
+I still don't know how callbacks work in the grammar.
