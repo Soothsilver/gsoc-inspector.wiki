@@ -1,8 +1,11 @@
-### General
+__TOC__
+
+=== General ===
 Commands are case-sensitive. All commands are in lower case.
 
-### Abbreviations
-Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
+=== Abbreviations ===
+Some commands and keywords may be written in several different ways. For example, <code>create</code> may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
+
 * `create breakpoint`
 * `create bp`
 * `cr breakpoint`
