@@ -1,10 +1,8 @@
-__TOC__
-
-=== General ===
+### General 
 Commands are case-sensitive. All commands are in lower case.
 
-=== Abbreviations ===
-Some commands and keywords may be written in several different ways. For example, <code>create</code> may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
+### Abbreviations
+Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
 
 * `create breakpoint`
 * `create bp`
@@ -22,17 +20,20 @@ The `hello` command prints a simple text message. This is a self-test command th
 Syntax: `help`
 
 The `help` command lists possible commands you can use. It does not print full descriptions, though, so you may want to refer to this wiki page for details. Also, commands do not automatically register into the `help` command so it is possible some newer commands will not be document in the help message.
-### quit
-Syntax: `quit` or `exit`
-
-The `quit` command terminates the running system process via a `System.exit(0)` call. This will close the Inspector, the shell and the running JPF instance non-gracefully.
 ### print
 Syntax: `print [expression]`
 
 Prints the value of the given expression. See [[Expression syntax]] for details.
 
 TODO: add the expression syntax here also.
+## Execution commands
+### quit
+Syntax: `quit` or `exit`
 
+The `quit` command terminates the running system process via a `System.exit(0)` call. This will close the Inspector, the shell and the running JPF instance non-gracefully.
+### run
+### continue
+### break
 ## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
@@ -62,3 +63,26 @@ create breakpoint name=testing_breakpoint (hit condition)
 create breakpoint name=testing_breakpoint state=en (hit condition)
 cr breakpoint state=disable 20<=hit_count < 50 (hit condition)
 ```
+### show breakpoint
+Syntax:
+```
+show breakpoint
+sw bp
+```
+Displays a list of all existing breakpoints.
+
+TODO output interpretation
+### delete breakpoint 
+Syntax:
+```
+delete breakpoint [identification number]
+del bp [identification number]
+```
+Deletes the breakpoint with the specified identification number. You may learn identification numbers of breakpoints by using the `show breakpoint` command. Deleting a breakpoint will _not_ change the identification numbers of other breakpoints.
+## Single-stepping-related commands
+## Choice generator-related commands
+## Recording commands
+## Assertion-related commands
+
+# Todo
+Callbacks.
