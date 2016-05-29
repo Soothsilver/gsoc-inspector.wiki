@@ -119,6 +119,7 @@ For each breakpoint, the following information is displayed:
 * Hits Total (total hit count)
 * Hit Count Check Specification (only if hit count check was specified during breakpoint creation)
 * Hit Condition
+
 ### delete breakpoint 
 Syntax:
 ```
