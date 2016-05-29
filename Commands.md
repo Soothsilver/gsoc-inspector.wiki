@@ -73,15 +73,16 @@ The `quit` command terminates the running system process via a `System.exit(0)` 
 ### run
 Syntax: `run`
 
-TODO
+Starts or resumes execution of the system under test. While the system is running, no command should be used except for `break`. If the Inspector is running under a graphical JPF shell, and JPF is not already running, then this will cause the Verify command to be fired.
+
 ### continue
 Syntax: `continue` or `cont`
 
-TODO
+This is merely an alias of `run`.
 ### break
 Syntax: `break`
 
-TODO
+Suspends execution of the system under test.
 ### set
 
 TODO
