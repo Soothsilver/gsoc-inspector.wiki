@@ -34,8 +34,20 @@ thread [id]
 ti
 ti [id]
 ```
+(`ti` is an abbreviation of "thread info")
 
-TODO
+
+Prints information about the thread with the specified index, or about all threads if no index was specified.
+The following information is reported for each thread:
+
+* Name, if any
+* State (running, blocked, terminated, ...)
+* Whether the thread is a daemon thread
+* Priority
+
+Most often, you'll only be interested in the thread's state.
+
+You can get the same information (and also the current call stack) by using the command `print #thread[id]`.
 ###  thread_pc
 Syntax:
 ```
@@ -44,8 +56,14 @@ thread_pc [id]
 thpc
 thpc [id]
 ```
+Prints the instruction the specified thread is currently executing. If no ID is specified, information about all threads is printed.
 
-TODO
+The following information is printed about the instruction:
+
+* Location (file name, line number)
+* Line of Java source code
+* Class, method, bytecode instruction offset and bytecode instruction name
+
 ###
 ## Execution commands
 ### quit
