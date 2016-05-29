@@ -104,7 +104,21 @@ sw bp
 ```
 Displays a list of all existing breakpoints.
 
-TODO output interpretation
+
+The output might look like this:
+```
+1 :  state=BP_STATE_ENABLED hits=0 hitsTotal=0 field_access=SecondTask:count
+2 :  state=BP_STATE_ENABLED hits=0 hitsTotal=0 thread_scheduled=out:1
+3 :  name=hello_breakpoint state=BP_STATE_ENABLED hits=0 hitsTotal=0 field_write=SecondTask:count
+```
+For each breakpoint, the following information is displayed:
+* ID (use this to delete the breakpoint)
+* Name (only if a name was specified during breakpoint creation)
+* State (enabled, disable, or logging only)
+* Hits (path hit count, see [[Breakpoints (advanced guide)]])
+* Hits Total (total hit count)
+* Hit Count Check Specification (only if hit count check was specified during breakpoint creation)
+* Hit Condition
 ### delete breakpoint 
 Syntax:
 ```
