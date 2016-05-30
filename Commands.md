@@ -1,4 +1,5 @@
 ### General 
+This is a comprehensive list of commands that JPF Inspector knows. 
 Commands are case-sensitive. All commands are in lower case.
 
 ### Abbreviations
