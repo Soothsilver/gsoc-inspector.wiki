@@ -1,0 +1,1 @@
+When creating a breakpoint, you must specify at least one hit condition. Hit conditions may be chained together with the connectives `and` and `or`. For example, you may put `position=Example.java:50 and i == 1` to create a breakpoint that will only hit when the value of `i` is `1` at the beginning of the 50th line of _Example.java_.
