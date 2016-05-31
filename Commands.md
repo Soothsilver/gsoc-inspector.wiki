@@ -41,8 +41,38 @@ Example output:
 For each displayed thread, you see the information as though with the `thread` command, which is followed by the thread's call stack. The first stack frame displayed is the topmost one. For each stack frame, you see its short description as with the `print #thread[0].#stackFrame[0]` command (see below).
 
 ##### Stack frame
+Example command: `print #stackFrame` or `print`
 
+Example output:
+```
+DiningPhil.main(String[]) - DiningPhil.java:54 -     for (int i = 0; i < N; i++) {
+Stack slots
+  0 : args (java.lang.String[]) =[Ljava.lang.String;@137
+  1 : forks (DiningPhil$Fork[]) =[LDiningPhil$Fork;@293
+  2 : i (int) = 5
+```
+For stack frames, parameters and local variables are displayed.
 ##### Object
+Example command: `print #heap[334]`
+
+Example output:
+```
+#heap[334] (java.lang.String) = "sun.misc.JavaLangAccess"
+  Instance fields
+    0 : value (char[]) = [s, u, n, ., m, i, s, c, ., J, a, v, a, L, a, n...
+    1 : hash (int) = 0
+  Static fields
+    0 : serialVersionUID (long) = -6849794470754667710
+    1 : serialPersistentFields (java.io.ObjectStreamField[]) = []
+    2 : CASE_INSENSITIVE_ORDER (java.util.Comparator) = java.lang.String$CaseInsensitiveComparator@218
+```
+* For structured types, short-form values of all fields are displayed.
+* For primitive types, their actual value is displayed.
+* For arrays, short-form values of all of their elements are displayed.
+
+The short-form value of a non-primitive type consists of the classname, the `@` sign and the **decimal** representation of its index on the heap. Thus, for example, `java.util.Hashtable$Entry@321` means an object of type `Hashtable.Entry` that is on the index `321` on the heap, not `0x321`. **This is a reversal from the way it works in JPF proper!** This is to ensure clarity - the Inspector console displays many numbers and this way, all numbers are in decimal.
+
+If you have the short-form value, you may display it in long form by typing the command `print #heap[321]`, where `321` is the object's decimal index on the heap.
 
 ### thread
 Syntax:
