@@ -26,7 +26,24 @@ Syntax: `print [expression]`
 
 Prints the value of the given expression. See [[Expression syntax]] for details.
 
-TODO: add the expression syntax here also.
+Depending on the type of the expression's value, the result of this command may be formatted as a thread, a stack frame or an object.
+
+#### Interpreting `print` output:
+##### Threads
+Example command: `print #thread`
+
+Example output:
+```
+0 : main state=RUNNING priority=5
+  0 : sooth.Quick.main - (in file sooth/Quick.java:5) -     int five = getFive();
+  1 : sooth.Quick.[main] - (in file sooth/Quick.java:0)
+```
+For each displayed thread, you see the information as though with the `thread` command, which is followed by the thread's call stack. The first stack frame displayed is the topmost one. For each stack frame, you see its short description as with the `print #thread[0].#stackFrame[0]` command (see below).
+
+##### Stack frame
+
+##### Object
+
 ### thread
 Syntax:
 ```
@@ -85,8 +102,23 @@ Syntax: `break`
 
 Suspends execution of the system under test.
 ### set
+Syntax: `set [assignable expression] = [expression]`
 
-TODO
+Evaluates the right-side `[expression]` and assigns its value to the left-side `[assignable expression]` that must be an l-value. See [Expression Syntax](Expression-syntax) for details on what expressions are permitted.
+
+#### Notes:
+ * Conversion between variables and values of the types ''byte'', ''short'', ''int'', ''long'' is automatic and the ranges are checked.
+ * Lossless conversion from ''float'' to ''double'' is automatic, but the other direction is not supported.
+ * To assign a new ''float'' constant, use the suffix 'f' after the actual constant (example: ''10.1f'').
+ * To assign large numbers to a ''long'' variable, use the suffix 'L' after the constant (example: ''10L'').
+#### Examples:
+  * `set my_bool = true` assigns constant to a boolean variable.
+  * `set my_charArray[10] = 'A'` assigns the character 'A' to the character array at the index 10.
+  * `set my_byte = my_Integer` assigns the current value of the existing variable `my_Integer` of the type `java.lang.Integer` to a byte variable.
+  * `set my_const_Object = null` assigns the `null` value to the given reference variable (of any type).
+  * `set my_String = "Alf rules"` assigns the given string constant to a string variable.
+  * `set #heap[10].float_val = 3.1415f` assigns the Pi value defined as a float constant to the field `float_val` of the specified heap object.
+  * `set my_double = NaN` - the user can assign special values `NaN` (`not-a-number`), `-inf` (`negative_infinity`), and `+inf` (`positive_infinity`) to floating point variables.
 ## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
@@ -195,12 +227,18 @@ rec ex [filename]
 Loads a recording from the file named [filename] and replays them (executes them) immediately. When all recorded commands are executed, the `record execute` command returns. Some commands, however, are not replayed: the `record save` command is not replayed so that we won't overwrite the recording we are currently replaying; and the `record execute` command is not replayed to avoid infinite loops.
 ## Assertion-related commands
 ### assertions enable
-Not yet implemented.
+Syntax: `assertions enable`
+
+This command is not implemented.
 ### assertions disable
-Not yet implemented.
+Syntax: `assertions disable`
+
+This command is not implemented.
 ### assert
 Syntax: `assert [filename:line] [hit condition]`
 
-TODO
+Creates a new assertion-style breakpoint. This breakpoint is always enabled and hits at the first instruction on the specified line if the specified hit condition _does not_ hold. Note that pretty much only program state conditions (such as `j < 4`) make sense as a hit condition as most traditional hit conditions will never be met _at the same time_ as the position requirement.
+
+Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
 ## Undocumented commands
 I still don't know how callbacks work in the grammar.
