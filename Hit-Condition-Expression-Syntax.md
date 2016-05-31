@@ -14,7 +14,7 @@ See sections below for explanation of `[class name]` ,`[field name]`, `[method n
 | [hit condition] and [hit condition] | | When both specified hit conditions trigger. |
 | [hit condition] or [hit condition] | | When any specified hit condition triggers. |
 | property_violated | pv | Whenever a JPF property is violated. |
-| position = [filename] : [line number] | pos  | When the first instruction on the given line is about to be executed. |
+| position = [filename] : [line number] | pos  | When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will matche `examples.AnExample.java`. |
 | field_access = [class name] : [field name] | fa | When this field, of any instance of the class, is about to be referenced. |
 | field_read = [class name] : [field name] | fr | When the program is about to read to this field, of any instance of the class. |
 | field_write = [class name] : [field name] | fw | Whe the program is about to write to this field, of any instance of the class. |
