@@ -15,6 +15,7 @@
   * [Hit Condition Syntax](Hit-Condition-Expression-Syntax)
   * [Expression Syntax](Expression-syntax)
   * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
+  * [History](History)
 * *Internal Documentation*
   * [History](History)
   * [JPF Startup sequence](JPF Startup)
@@ -26,14 +27,6 @@
   * [Javadoc Class Documentation](Javadoc)
 
 ## Basic information
-
-### History
-
-  Development of this tool started in the scope of the  [Google Summer of Code](http://socghop.appspot.com) program in 2010 and continued in 2011 by the then-student [Pavel Jančík](http://d3s.mff.cuni.cz/~jancik/)  and the mentor [Pavel Parízek](http://d3s.mff.cuni.cz/people/parizek/). Some modifications have been made since then but the tool was largely abandoned.
-
-  Between 2011 and 2016, JPF kept evolving, going from version 6 to version 8 and moving to more current versions of Java. However, the JPF Inspector code was not brought along and ceased to work with the current versions of JPF and could not be used anymore.
-
-  JPF Inspector is currently being updated to integrate with the recent versions of JPF and new functionality is being added as part of [a 2016 Google Summer of Code project](https://summerofcode.withgoogle.com/projects/#4977357207109632).
 
 ### Contact
 
