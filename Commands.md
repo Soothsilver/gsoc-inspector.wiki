@@ -22,9 +22,16 @@ Syntax: `help`
 
 The `help` command lists possible commands you can use. It does not print full descriptions, though, so you may want to refer to this wiki page for details. Also, commands do not automatically register into the `help` command so it is possible some newer commands will not be document in the help message.
 ### print
-Syntax: `print [expression]`
+Syntax:
+```
+print
+print this
+print [expression]
+```
 
-Prints the value of the given expression. See [[Expression syntax]] for details.
+Prints the value of the given expression. See [Expression syntax](Expression-syntax) for details.
+
+The variant without argument, `print`, prints the topmost stack frame of the current thread. The variant `print this` prints the receiver object of the current method.
 
 Depending on the type of the expression's value, the result of this command may be formatted as a thread, a stack frame or an object.
 
@@ -210,16 +217,58 @@ del bp [identification number]
 ```
 Deletes the breakpoint with the specified identification number. You may learn identification numbers of breakpoints by using the `show breakpoint` command. Deleting a breakpoint will _not_ change the identification numbers of other breakpoints.
 ## Single-stepping-related commands
+Using JPF Inspector, you may step through a paused program as you would with `gdb`. However, because JPF itself does backtracking to explore all program states, this procedure is a little more complicated. See [Stepping (advanced guide)](Stepping-(advanced-guide)) for details.
 ### step_instruction
+Syntax: `step_instruction` or `sins`
+
+Executes the next instruction, then stops.
 ### step_over
+Syntax: `step_over` or `so`
+
+Resumes execution until it stops just before the first instruction on the next source line in the same method.
+
+TODO: What if it's the last source line of a method?
 ### step_in
+Syntax: `step_in` or `si`
+
+Resumes execution. It stops again when either:
+* it gets just before the first instruction on the next source line in the same method; or
+* it jumps into another method, in which case it stops before the first instruction of that method
 ### step_out
+Syntax: `step_out` or `sout`
+
+Resumes execution until the current method terminates, then stops.
 ### step_transition
+Syntax:
+```
+step_transition [scheduling|data|all]
+st [sched|data|all]
+```
+
+TODO
 ### back_step_instruction
+Syntax: `back_step_instruction` or `bsins`
+
+TODO
 ### back_step_over
+Syntax: `back_step_over` or `bso`
+
+TODO
 ### back_step_in
+Syntax: `back_step_in` or `bsi`
+
+TODO
 ### back_step_out
+Syntax: `back_step_out` or `bsout`
+
+TODO
 ### back_step_transition
+```
+back_step_transition [scheduling|data|all]
+bst [sched|data|all]
+```
+
+TODO
 ## Choice generator-related commands
 ### used choice_generators
 ### enable/disable ask/print data/all/scheduling choice_generators

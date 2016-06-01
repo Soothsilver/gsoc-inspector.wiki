@@ -26,7 +26,7 @@ See sections below for explanation of `[class name]` ,`[field name]`, `[method n
 | thread_scheduled = [in/out/both] : [thread number] | ts | Whenever the specified thread is scheduled in or scheduled out. If the thread number is omitted, then the condition applies to all threads. |
 | garbage_collection = [begin/end/both] | gc | Whenever garbage collection begins or ends. |
 | choice_generator = [generator type] | cg | Whenever a choice generator of the specified type makes a choice. The following types exist:<ul><li>data<li>scheduling/sched<li>both</ul> | 
-| [expression] [operator] [expression] | | Whenever this boolean expression is true. See [Expression syntax](Expression-syntax) for details on what expressions are possible. The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. |
+| [expression] [operator] [expression] | | Whenever this boolean expression is true. All expression in [Expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. |
 
 ### field name
 An identifier of a field.
