@@ -8,6 +8,20 @@ JPF Inspector may be configured. Most default configuration happens in the `jpf.
 * `jpf-inspector.ignore-breakpoints-in-ignored-classes`, if set to `true` will cause breakpoints to be ignored when the topmost stack frame is in a ignored class (as specified in the configuration file).
 * `jpf-inspector.ignored-classes` determines the ignored classes for the purposes of ignoring breakpoints. You may use the `*` sign as a wildcard. The default value is `java.*,javax.*,sun.*`.
 
+### Search class
+
+When using JPF Inspector, your search class must be Inspector-aware by implementing the `gov.nasa.jpf.inspector.server.jpf.SearchInspectorExtension` interface. If it doesn't, most things will still work but you may experience problems.
+
+There are several ways to implement this extension:
+
+1. Use the `gov.nasa.jpf.inspector.server.jpf.DFSearchInspector` search class (which is just `DFSearch` with the extension implemented).
+2. Create a subclass of your preferred search class and have the subclass implement the `SearchInspectorExtension` interface. In your subclass's `terminate()` method, you must call `inspector.getStopHolder().terminating()`. See the `DFSearchInspector` class for a reference implementation.
+3. Use the `gov.nasa.jpf.inspector.server.jpf.SearchWrapper` as your search class and set the configuration property `search.classwrapped` to your actual search class, such as, say, `gov.nasa.jpf.search.RandomSearch`. An example configuration would thus be:
+```
+search.class=gov.nasa.jpf.inspector.server.jpf.SearchWrapper
+search.classwrapped=gov.nasa.jpf.search.RandomSearch
+```
+
 ## Maintainer Configuration
 Unless you are a JPF Inspector maintainer, you probably won't need to worry about these configuration properties:
 

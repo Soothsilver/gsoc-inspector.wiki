@@ -19,7 +19,7 @@ See sections below for explanation of `[class name]` ,`[field name]`, `[method n
 | field_read = [class name] : [field name] | fr | When the program is about to read to this field, of any instance of the class. |
 | field_write = [class name] : [field name] | fw | Whe the program is about to write to this field, of any instance of the class. |
 | method_invoke = [class name] : [method name] | mi | When this method is about to be invoked, regardless of instance. |
-| instruction_type = [instruction type] | inst_type / it | Whenever an instruction of the specified type is about to be executed. The following instruction types exist: <ul><li>any</li><li>invoke/inv<li>return/ret<li>field_access/fa<li>field_read/fr<li>field_write/fw<li>condition/cond<li>lock<li>array<li>TODO write descriptions</ul> |
+| instruction_type = [instruction type] | inst_type / it | Whenever an instruction of the specified type is about to be executed. The following instruction types exist: <ul><li>any</li><li>invoke/inv<li>return/ret<li>field_access/fa<li>field_read/fr<li>field_write/fw<li>condition/cond<li>lock <i>(i.e. MONITORENTER and MONITOREXIT)</i><li>array <i>(i.e. loads and stores of array elements)</i></ul> |
 | object_created = [class name] | oc | Whenever an instance of this class is constructed. |
 | object_released = [class name] | or | Whenever an instance of this class is freed by the garbage collectior. |
 | exception_thrown = [class name] | et | Whenever an exception of the specified type is thrown. |

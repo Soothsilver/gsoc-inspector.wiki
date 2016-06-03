@@ -1,1 +1,1 @@
-TODO create a new user guide
+Introductory materials will be added later on.
