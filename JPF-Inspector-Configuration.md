@@ -1,5 +1,7 @@
 JPF Inspector may be configured. Most default configuration happens in the `jpf.properties` file in the `jpf-inspector` folder but it may be overwritten with properties from the system under test or in other ways as usual for JPF. 
 
+It is possible this document will become out of date. However, all configuration options should have their defaults set in the Inspector's `jpf.properties` file and you may find additional, undocumented, options there.
+
 ## User Configuration
 
 * `jpf-inspector.theme` determines whether the console is displayed as black text on white background (default) or white text on black background. Use the value `black_on_white` for the first option and `white_on_black` for the second option.
