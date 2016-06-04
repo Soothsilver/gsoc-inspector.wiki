@@ -156,6 +156,7 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
   * `set my_String = "Alf rules"` assigns the given string constant to a string variable.
   * `set #heap[10].float_val = 3.1415f` assigns the Pi value defined as a float constant to the field `float_val` of the specified heap object.
   * `set my_double = NaN` - the user can assign special values `NaN` (`not-a-number`), `-inf` (`negative_infinity`), and `+inf` (`positive_infinity`) to floating point variables.
+
 ### wait
 Syntax: ```wait```
 
