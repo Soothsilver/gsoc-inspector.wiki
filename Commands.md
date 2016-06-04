@@ -156,6 +156,18 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
   * `set my_String = "Alf rules"` assigns the given string constant to a string variable.
   * `set #heap[10].float_val = 3.1415f` assigns the Pi value defined as a float constant to the field `float_val` of the specified heap object.
   * `set my_double = NaN` - the user can assign special values `NaN` (`not-a-number`), `-inf` (`negative_infinity`), and `+inf` (`positive_infinity`) to floating point variables.
+### wait
+Syntax: ```wait```
+
+Blocks the command console until JPF becomes stopped. If it is already stopped, does nothing. This command is useful only during batch processing. Because the process terminates as soon as the last command is evaluated, if you use a batch of commands, you will want the last command to be `wait`. That way, the process won't end until JPF runs to end.
+
+The `wait` command may also be useful if you want your batch scripts to examine program state. For example, if you run
+```
+create breakpoint pos=File.java:80
+run
+print #stackFrame
+```
+the `print` may be run before the breakpoint is hit which is not what you usually want. By putting the `wait` command between `run` and `print`, you may prevent that. However, a better wait to achieve this behaviour is by using *[the safe mode](JPF-Inspector-Configuration)*.
 ## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
