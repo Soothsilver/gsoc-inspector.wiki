@@ -14,7 +14,7 @@ Expressions may have an atomic type or a structured type. To access members of a
 * `#heap[0xFF]` gives the object on the heap with index 256
 * `#thread[2].#stackFrame[1].p2.left` gives the value of the field `left` of the object in the local variable or parameter `p2` on the second stack frame from the top on the thread with index `2`
 
-TODO add more example when this starts to work more correctly
+TODO add more examples later on
 ## Comprehensive list
 
 ### Root expressions
