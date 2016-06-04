@@ -1,6 +1,6 @@
 ### General 
 This is a comprehensive list of commands that JPF Inspector knows. 
-Commands are case-sensitive. All commands are in lower case.
+Commands are case-sensitive. All commands are in lower case.s
 
 ### Abbreviations
 Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
@@ -247,6 +247,7 @@ Syntax: `step_in` or `si`
 Resumes execution. It stops again when either:
 * it gets just before the first instruction on the next source line in the same method; or
 * it jumps into another method, in which case it stops before the first instruction of that method
+
 ### step_out
 Syntax: `step_out` or `sout`
 
@@ -282,11 +283,7 @@ bst [sched|data|all]
 ```
 
 TODO
-## Choice generator-related commands
-### used choice_generators
-### enable/disable ask/print data/all/scheduling choice_generators
-### choice_generators select *
-### choice_generators select [id]
+
 ## Recording commands
 JPF Inspector allows you to save (record) all commands executed in the current session into a file and replay (re-execute) them later in a batch manner. Recording starts automatically when JPF Inspector starts up and cannot be stopped. Only commands are recorded, not their results, so if configuration changes between the time you recorded a session and between the time you replay it, the results may change as well.
 ### record clear
@@ -334,3 +331,8 @@ Creates a new assertion-style breakpoint. This breakpoint is always enabled and 
 Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
 ## Undocumented commands
 I still don't know how callbacks work in the grammar.
+
+### used choice_generators
+### enable/disable ask/print data/all/scheduling choice_generators
+### choice_generators select *
+### choice_generators select [id]
