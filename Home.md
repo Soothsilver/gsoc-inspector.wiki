@@ -15,6 +15,7 @@
   * [Hit Condition Syntax](Hit-Condition-Expression-Syntax)
   * [Expression Syntax](Expression-syntax)
   * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
+  * [Stepping (advanced guide)][Stepping-(advanced-guide))
 * *Internal Documentation*
   * [History](History)
   * [JPF Startup sequence](JPF Startup)
