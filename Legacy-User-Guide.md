@@ -35,6 +35,7 @@ Inspector supports five basic commands related to breakpoints. Each command has 
 Each breakpoint has its own unique ID that is assigned automatically - the ID is printed when the breakpoint is created and by the `show bp` command.
 
 The `run [continue]` command starts the execution of JPF on the SuT (instead of the Verify button) or continues with the execution (after the breakpoint was hit).
+
 The `break` command stops JPF immediately.
 
 The `show breakpoint [show bp]` command prints all existing breakpoints and their status.

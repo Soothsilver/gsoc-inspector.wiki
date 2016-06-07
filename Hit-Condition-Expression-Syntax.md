@@ -11,22 +11,22 @@ See sections below for explanation of `[class name]` ,`[field name]`, `[method n
 
 | Hit Condition Syntax | Abbreviated Form | Trigger |
 | -------------------- | ---------------- | ----------- |
-| [hit condition] and [hit condition] | | When both specified hit conditions trigger. |
-| [hit condition] or [hit condition] | | When any specified hit condition triggers. |
-| property_violated | pv | Whenever a JPF property is violated. |
-| position = [filename] : [line number] | pos  | When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will matche `examples.AnExample.java`. |
+| [hit condition] and [hit condition] | | When both specified hit conditions trigger. The operator is short-circuiting. |
+| [hit condition] or [hit condition] | | When any specified hit condition triggers. The operator is short-circuiting. |
+| property_violated | pv | Whenever a JPF property becomes violated. |
+| position = [filename] : [line number] | pos  | When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will match `examples.AnExample.java`. |
 | field_access = [class name] : [field name] | fa | When this field, of any instance of the class, is about to be referenced. |
-| field_read = [class name] : [field name] | fr | When the program is about to read to this field, of any instance of the class. |
+| field_read = [class name] : [field name] | fr | When the program is about to read this field, of any instance of the class. |
 | field_write = [class name] : [field name] | fw | Whe the program is about to write to this field, of any instance of the class. |
 | method_invoke = [class name] : [method name] | mi | When this method is about to be invoked, regardless of instance. |
 | instruction_type = [instruction type] | inst_type / it | Whenever an instruction of the specified type is about to be executed. The following instruction types exist: <ul><li>any</li><li>invoke/inv<li>return/ret<li>field_access/fa<li>field_read/fr<li>field_write/fw<li>condition/cond<li>lock <i>(i.e. MONITORENTER and MONITOREXIT)</i><li>array <i>(i.e. loads and stores of array elements)</i></ul> |
-| object_created = [class name] | oc | Whenever an instance of this class is constructed. |
+| object_created = [class name] | oc | Whenever an instance of this class is about to be constructed. |
 | object_released = [class name] | or | Whenever an instance of this class is freed by the garbage collectior. |
 | exception_thrown = [class name] | et | Whenever an exception of the specified type is thrown. |
 | thread_scheduled = [in/out/both] : [thread number] | ts | Whenever the specified thread is scheduled in or scheduled out. If the thread number is omitted, then the condition applies to all threads. |
 | garbage_collection = [begin/end/both] | gc | Whenever garbage collection begins or ends. |
 | choice_generator = [generator type] | cg | Whenever a choice generator of the specified type makes a choice. The following types exist:<ul><li>data<li>scheduling/sched<li>both</ul> | 
-| [expression] [operator] [expression] | | Whenever this boolean expression is true. All expression in [Expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. |
+| [expression] [operator] [expression] | | Whenever this boolean expression is true. All expressions in [Expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. |
 
 ### field name
 An identifier of a field.
