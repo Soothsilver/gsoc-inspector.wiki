@@ -1,6 +1,47 @@
+### Table of Contents
+
+  * [Informational commands](#informational-commands)
+    * [hello](#hello)
+    * [help](#help)
+    * [print](#print)
+    * [thread](#thread)
+    * [thread_pc](#thread_pc)
+  * [Execution commands](#execution-commands)
+    * [quit](#quit)
+    * [run](#run)
+    * [continue](#continue)
+    * [break](#break)
+    * [set](#set)
+    * [wait](#wait)
+  * [Breakpoint-related commands](#breakpoint-related-commands)
+    * [create breakpoint](#create-breakpoint)
+    * [show breakpoint](#show-breakpoint)
+    * [delete breakpoint](#delete-breakpoint)
+  * [Single-stepping-related commands](#single-stepping-related-commands)
+    * [step_instruction](#step_instruction)
+    * [step_over](#step_over)
+    * [step_in](#step_in)
+    * [step_out](#step_out)
+    * [step_transition](#step_transition)
+    * [back_step_instruction](#back_step_instruction)
+    * [back_step_over](#back_step_over)
+    * [back_step_in](#back_step_in)
+    * [back_step_out](#back_step_out)
+    * [back_step_transition](#back_step_transition)
+  * [Recording commands](#recording-commands)
+    * [record clear](#record-clear)
+    * [record print](#record-print)
+    * [record save](#record-save)
+    * [record execute](#record-execute)
+  * [Assertion-related commands](#assertion-related-commands)
+    * [assertions enable](#assertions-enable)
+    * [assertions disable](#assertions-disable)
+    * [assert](#assert)
+
+
 ### General 
 This is a comprehensive list of commands that JPF Inspector knows. 
-Commands are case-sensitive. All commands are in lower case.
+Commands are case-sensitive. All commands are in lower case.s
 
 ### Abbreviations
 Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
@@ -156,6 +197,19 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
   * `set my_String = "Alf rules"` assigns the given string constant to a string variable.
   * `set #heap[10].float_val = 3.1415f` assigns the Pi value defined as a float constant to the field `float_val` of the specified heap object.
   * `set my_double = NaN` - the user can assign special values `NaN` (`not-a-number`), `-inf` (`negative_infinity`), and `+inf` (`positive_infinity`) to floating point variables.
+
+### wait
+Syntax: ```wait```
+
+Blocks the command console until JPF becomes stopped. If it is already stopped, does nothing. This command is useful only during batch processing. Because the process terminates as soon as the last command is evaluated, if you use a batch of commands, you will want the last command to be `wait`. That way, the process won't end until JPF runs to end.
+
+The `wait` command may also be useful if you want your batch scripts to examine program state. For example, if you run
+```
+create breakpoint pos=File.java:80
+run
+print #stackFrame
+```
+the `print` may be run before the breakpoint is hit which is not what you usually want. By putting the `wait` command between `run` and `print`, you may prevent that. However, a better wait to achieve this behaviour is by using *[the safe mode](JPF-Inspector-Configuration)*.
 ## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
@@ -234,6 +288,7 @@ Syntax: `step_in` or `si`
 Resumes execution. It stops again when either:
 * it gets just before the first instruction on the next source line in the same method; or
 * it jumps into another method, in which case it stops before the first instruction of that method
+
 ### step_out
 Syntax: `step_out` or `sout`
 
@@ -269,11 +324,7 @@ bst [sched|data|all]
 ```
 
 TODO
-## Choice generator-related commands
-### used choice_generators
-### enable/disable ask/print data/all/scheduling choice_generators
-### choice_generators select *
-### choice_generators select [id]
+
 ## Recording commands
 JPF Inspector allows you to save (record) all commands executed in the current session into a file and replay (re-execute) them later in a batch manner. Recording starts automatically when JPF Inspector starts up and cannot be stopped. Only commands are recorded, not their results, so if configuration changes between the time you recorded a session and between the time you replay it, the results may change as well.
 ### record clear
@@ -321,3 +372,8 @@ Creates a new assertion-style breakpoint. This breakpoint is always enabled and 
 Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
 ## Undocumented commands
 I still don't know how callbacks work in the grammar.
+
+### used choice_generators
+### enable/disable ask/print data/all/scheduling choice_generators
+### choice_generators select *
+### choice_generators select [id]

@@ -14,27 +14,27 @@ JPF is modular but the JPF Inspector depended on only two other modules - `jpf-c
 These items caused the old Inspector codebase to be incompilable against JPF8.
 
 * The version of the ANTLR grammer generator used was not compatible with Java 8.
-  * New version of ANTLR (still version 3, though) was downloaded and replaced the old one.
+  * New version of ANTLR (version 4) was downloaded and is now being used, and the grammar files were updated to work with the new version.
 * Since JPF6, many classes inside the gov.nasa.jpf.jvm package were moved to gov.nasa.jpf.vm package and the class JVM was renamed VM.
   * Appropriate classes were imported from the new namespace. Rename refactoring.
 * Listeners now require `ThreadInfo` and other parameters as arguments and cannot extract them from the `VM`.
   * Listeners implemented in the Inspector have changed signatures to implement the new Listener interface. Calls to `getLastInstruction()` etc. were replaced by arguments.
 * The `VM` class no longer allows access to last instruction, choice generator etc. via the functions `getLastInstruction()` and similar.
-  * Patchwork-replaced with getting *current* instructions etc. I'm still not clear on what the functions were supposed to do.
+  * Patchwork-replaced with getting *current* instructions etc.
 * The `Instruction` class was split into the `Instruction` abstract class and the `JVMInstruction` interface used for a Visitor pattern. Probably all of the Instruction subclasses implement `JVMInstruction` but the abstract class itself does not.
   * The new Inspector code hardcasts the received Instructions to JVMInstructions. Provided that indeed all Instruction subclasses will always implement JVMInstruction, this will not be an issue.
 * `ClassInfo.getLoadedClasses()` and `ClassInfo.getResolvedClassInfo()` were removed.
   * These were replaced with calls to `ClassLoaderInfo` static methods but it remains to be tested whether the replacement works.
 * `StaticArea` class was removed.
-  * Not yet solved.
+  * This was replaced with using the `Statics` class but it remains to be tested.
 * Testing now works differently.
   * Not yet solved.
-* Running JPF Inspector triggers classpath warnings. Apparently, the path to files is mangled inside JPF, colons replaced by semicolons and new string added? Something is going on.
-  * Not yet solved.
+* Running JPF Inspector triggers classpath warnings. Apparently, the path to files is mangled inside JPF, colons replaced by semicolons and new string added?
+  * This problem was circumvented by removing some files from the non-native classpath in the configuration files which seems to have fixed the problem.
 
 ## Java version
 
-Previously, JPF Inspector ran under Java 6. Now, it runs with Java 8 and is no longer compatible with earlier versions of Java.
+Previously, JPF Inspector ran under Java 6. Now, it runs with Java 8 and is no longer compatible with earlier versions of Java (because we are using Java 8 features).
 
 ## Regression testing
 
