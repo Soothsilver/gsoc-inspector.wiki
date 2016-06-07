@@ -370,10 +370,54 @@ Syntax: `assert [filename:line] [hit condition]`
 Creates a new assertion-style breakpoint. This breakpoint is always enabled and hits at the first instruction on the specified line if the specified hit condition _does not_ hold. Note that pretty much only program state conditions (such as `j < 4`) make sense as a hit condition as most traditional hit conditions will never be met _at the same time_ as the position requirement.
 
 Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
-## Undocumented commands
-I still don't know how callbacks work in the grammar.
+
+## Choice generators
+You may use JPF Inspector to manipulate choice generators.
+### enable choice_generators
+Syntax:
+
+```
+enable [action] [generator type] choice_generators
+enable [action] [generator type] cg
+enable [action] cg
+enable [generator type] cg
+enable cg
+disable [action] [generator type] choice_generators
+```
+
+Enables or disables choice generators of a particular kind to interact with the user.
+
+Possible actions are `print` and `ask`. A choice generator whose action is set to `print` will print information to the Inspector console whenever it makes a choice. A choice generator whose action is set to `ask` will pause execution whenever it would make a choice, prints information about possible choices and prompts the user to provide a choice rather than making it on its own.
+
+Possible generator types are `scheduling` (`sched`), `data` and `all`. Only choice generators of te specified kind are affect. 
+
+Default values are `print` and `all`, meaning that if you execute simply `enable cg`, all choice generators will print their choices to the console. By default, if you don't use any command, all choice generators are in the disabled state.
+
+Examples:
+
+* `enable ask data cg` will cause the Inspector to ask the user for the next choice at each data choice generator
+* `enable sched cg` will cause the Inspector to print information whenever a scheduling choice generator makes a choice
+
+### choice_generators select
+Syntax:
+```
+choice_generators select [index]
+cg select [index]
+cg select *
+```
+
+When the Inspector asks you to provide a choice to a choice generator, use this command to provide it. Inspector prints the range of possible choices (indexes) and the description of each option. If the default forward trace exists then the choice (value) used in the trace is marked by `*`. If you use the `*` character instead of an index, then this default choice will be selected. If a non-numeric value is selected then JPF stops execution just before the choice is selected and you can execute any other Inspector command. This can be used to disable asking for the choice.
+
+Important note: this works only if the ChoiceGenerator.advance method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
+
+If a different value for the CG (different choice) than the value specified in the default forward trace is used, then the current default forward trace is discarded. If a breakpoint is reached and JPF execution is stopped, then the default forward trace is empty. If the user executes a backward step (over any choice generator), the default trace is created (extended).
 
 ### used choice_generators
-### enable/disable ask/print data/all/scheduling choice_generators
-### choice_generators select *
-### choice_generators select [id]
+Syntax: `used choice_generators` or `used cg`
+
+Prints information about choice generators. The output separated into two parts. The first part contains used choices in the current program trace. The optional second part represents the default forward trace, if it exists. The source code location associated with each choice is printed, too.
+
+TODO seemingly not all choices are printed.
+
+## Undocumented commands
+I still don't know how callbacks work in the grammar.
