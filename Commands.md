@@ -289,6 +289,8 @@ Resumes execution. It stops again when either:
 * it gets just before the first instruction on the next source line in the same method; or
 * it jumps into another method, in which case it stops before the first instruction of that method
 
+TODO what happens if it's the last source line of the method? or if we're inside a native method?
+
 ### step_out
 Syntax: `step_out` or `sout`
 
