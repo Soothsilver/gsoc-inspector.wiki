@@ -27,6 +27,8 @@ See sections below for explanation of `[class name]` ,`[field name]`, `[method n
 | garbage_collection = [begin/end/both] | gc | Whenever garbage collection begins or ends. |
 | choice_generator = [generator type] | cg | Whenever a choice generator of the specified type makes a choice. The following types exist:<ul><li>data<li>scheduling/sched<li>both</ul> | 
 | [expression] [operator] [expression] | | Whenever this boolean expression is true. All expressions in [Expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. |
+| ( [expression] ) | | Same as `[expression]`. Use parentheses to specify priority when using `and`'s and `or`'s.
+| [custom name]([arg1], [arg2], ...)| |When the custom hit condition evaluates to `true`. See [Custom Hit Conditions](Custom-Hit-Conditions).
 
 ### field name
 An identifier of a field.
