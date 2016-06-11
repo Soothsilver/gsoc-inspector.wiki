@@ -417,9 +417,22 @@ If a different value for the CG (different choice) than the value specified in t
 ### used choice_generators
 Syntax: `used choice_generators` or `used cg`
 
-Prints information about choice generators. The output separated into two parts. The first part contains used choices in the current program trace. The optional second part represents the default forward trace, if it exists. The source code location associated with each choice is printed, too.
+Prints information about choice generators. The output separated into two parts. The first part contains used choices in the current program trace. The optional second part represents the default forward trace, if it exists.
 
-TODO seemingly not all choices are printed.
+A possible output might look like this:
+
+```
+ 0 --> (SCHED)  - gov.nasa.jpf.vm.choice.ThreadChoiceFromSet {id:"ROOT" ,1/1,isCascaded:false}
+            java.lang.Boolean.[<clinit>] - (in file java/lang/Boolean.java:0)
+ 1 --> (DATA)   - gov.nasa.jpf.vm.BooleanChoiceGenerator[[id="verifyGetBoolean",isCascaded:false,{false,>true}]
+            gov.nasa.jpf.vm.Verify.getBoolean - (in file gov/nasa/jpf/vm/Verify.java:-1)
+```
+For each choice generator, the information listed is, in order:
+* Index of the transition that starts with this choice generator
+* Whether it is a _scheduling_ or a _data_ choice generator
+* Information about the choice generator from `jpf-core`
+* Class name, method name, file name and line number of the instruction that triggered the creation of the choice generator
+* Source line of that instruction, if available
 
 ## Undocumented commands
 I still don't know how callbacks work in the grammar.
