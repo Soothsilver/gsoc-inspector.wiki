@@ -15,6 +15,6 @@ Both the commands execution thread and the JPF thread (via `InspectorListener`) 
 
 TODO how does callback thread work?
 
-TODO how do all the condition variables work?
+For synchronization, we mainly use condition variables. Condition variables exist on multiple objects but the most important one is the _StopHolder_ object that is used to start and stop JPF.
 
-
+TODO explain _all_ the condition variables

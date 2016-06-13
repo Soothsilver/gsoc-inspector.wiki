@@ -1,3 +1,5 @@
+This page is outdated and is maintained for historical reference. Please use the current [User Guide](User-Guide) instead. Much of the information in this document is also contained in the [Commands](Commands) wiki page.
+
 # JPF Inspector user guide
 
 This user guide assumes you have already the [User Guide](http://babelfish.arc.nasa.gov/trac/jpf/wiki/user/start) for JPF proper.

@@ -1,3 +1,5 @@
+This page is a comprehensive documentation of all commands of the JPF Inspector console. If you have never used JPF Inspector, it is better to start with reading the [user guide](User-guide) or the [tutorial](Tutorial).
+
 ### Table of Contents
 
   * [Informational commands](#informational-commands)
@@ -41,7 +43,7 @@
 
 ### General 
 This is a comprehensive list of commands that JPF Inspector knows. 
-Commands are case-sensitive. All commands are in lower case.s
+Commands are case-sensitive. All commands are in lower case.
 
 ### Abbreviations
 Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
@@ -70,7 +72,7 @@ print this
 print [expression]
 ```
 
-Prints the value of the given expression. See [Expression syntax](Expression-syntax) for details.
+Prints the value of the given expression. See [Expression Syntax](Expression-syntax) for details.
 
 The variant without argument, `print`, prints the topmost stack frame of the current thread. The variant `print this` prints the receiver object of the current method.
 
@@ -178,7 +180,7 @@ This is merely an alias of `run`.
 ### break
 Syntax: `break`
 
-Suspends execution of the system under test.
+Suspends execution of the system under test. This command asks JPF to stop at the earliest possible opportunity; however, only during a few select points, for example, whenever the system state advances (i.e. at transition boundaries). Notably, it won't check before each instruction.
 ### set
 Syntax: `set [assignable expression] = [expression]`
 
@@ -209,8 +211,7 @@ create breakpoint pos=File.java:80
 run
 print #stackFrame
 ```
-the `print` may be run before the breakpoint is hit which is not what you usually want. By putting the `wait` command between `run` and `print`, you may prevent that. However, a better wait to achieve this behaviour is by using *[the safe mode](JPF-Inspector-Configuration)*.
-## Breakpoint-related commands
+the `print` may be run before the breakpoint is hit which is not what you usually want. By putting the `wait` command between `run` and `print`, you may prevent that.
 ### create breakpoint
 Syntax: 
 ```
@@ -271,7 +272,15 @@ del bp [identification number]
 ```
 Deletes the breakpoint with the specified identification number. You may learn identification numbers of breakpoints by using the `show breakpoint` command. Deleting a breakpoint will _not_ change the identification numbers of other breakpoints.
 ## Single-stepping-related commands
-Using JPF Inspector, you may step through a paused program as you would with `gdb`. However, because JPF itself does backtracking to explore all program states, this procedure is a little more complicated. See [Stepping (advanced guide)](Stepping-(advanced-guide)) for details.
+Using JPF Inspector, you may step through a paused program as you would with `gdb`.
+
+However, because JPF itself does backtracking to explore all program states, this procedure is a little more complicated. See [Stepping (advanced guide)](Stepping-(advanced-guide)) for details.
+
+In particular, note that forward-stepping and backwards-stepping instructions are not entirely complementary and if you execute `step_over` followed by `back_step_over`, you may end up at a different code location.
+
+For all stepping commands, you may specify a number of repetitions. For example, if you want to skip the next five instructions, use the command `step_instruction 5`. That has the same effect as executing `step_instruction` five times except that the console will wait for the previous step to be completed before requesting another. This possibility of repetition is omitted from syntax descriptions below but it is possible to use it with all ten stepping commands (including backwards stepping).
+
+
 ### step_instruction
 Syntax: `step_instruction` or `sins`
 
@@ -279,34 +288,34 @@ Executes the next instruction, then stops.
 ### step_over
 Syntax: `step_over` or `so`
 
-Resumes execution until it stops just before the first instruction on the next source line in the same method.
-
-TODO: What if it's the last source line of a method?
+Resumes execution until it stops just before the first instruction on the next source line in the same method, or until it returns from the current method, whichever comes first.
 ### step_in
 Syntax: `step_in` or `si`
 
-Resumes execution. It stops again when either:
+Resumes execution. It stops again when one of the following conditions becomes true:
 * it gets just before the first instruction on the next source line in the same method; or
-* it jumps into another method, in which case it stops before the first instruction of that method
-
-TODO what happens if it's the last source line of the method? or if we're inside a native method?
+* it jumps into another method, in which case it stops before the first instruction of that method; or
+* it returns from the current method.
 
 ### step_out
 Syntax: `step_out` or `sout`
 
-Resumes execution until the current method terminates, then stops.
+Resumes execution until it returns from the current method, then stops.
 ### step_transition
 Syntax:
 ```
+step_transition [scheduling|data|all] [repetition count]
 step_transition [scheduling|data|all]
+step_transition
 st [sched|data|all]
 ```
+Resumes execution until it reaches a choice generator of the specified type, then stops just after the choice generator makes a choice. If the type was not specified, `all` is implied, i.e. it will stop after any choice generator.
 
-TODO
+See [http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator](http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator) for more information on choice generators.
 ### back_step_instruction
 Syntax: `back_step_instruction` or `bsins`
 
-TODO
+Undoes the last instruction. Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the last instruction that was executed.
 ### back_step_over
 Syntax: `back_step_over` or `bso`
 
@@ -322,10 +331,11 @@ TODO
 ### back_step_transition
 ```
 back_step_transition [scheduling|data|all]
+back_step_transition
 bst [sched|data|all]
 ```
 
-TODO
+This command is not yet implemented.
 
 ## Recording commands
 JPF Inspector allows you to save (record) all commands executed in the current session into a file and replay (re-execute) them later in a batch manner. Recording starts automatically when JPF Inspector starts up and cannot be stopped. Only commands are recorded, not their results, so if configuration changes between the time you recorded a session and between the time you replay it, the results may change as well.
@@ -342,7 +352,7 @@ Syntax:
 record print
 rec print
 ```
-Prints all recorded information to the console. The output may contain certain "special commands" with the prefix `callback_` that cannot be used directly by the user (TODO explain). The printed information is the same information that will be written to a file with the command `record save`.
+Prints all recorded information to the console. The output may contain certain "special commands" with the prefix `callback_` that cannot be used directly by the user. The purpose of these commands is to synchronize the output with callbacks called by the Inspector server part. The printed information is the same information that will be written to a file with the command `record save`.
 ### record save
 Syntax:
 ```
@@ -406,6 +416,7 @@ Syntax:
 choice_generators select [index]
 cg select [index]
 cg select *
+cg select
 ```
 
 When the Inspector asks you to provide a choice to a choice generator, use this command to provide it. Inspector prints the range of possible choices (indexes) and the description of each option. If the default forward trace exists then the choice (value) used in the trace is marked by `*`. If you use the `*` character instead of an index, then this default choice will be selected. If a non-numeric value is selected then JPF stops execution just before the choice is selected and you can execute any other Inspector command. This can be used to disable asking for the choice.
@@ -413,6 +424,8 @@ When the Inspector asks you to provide a choice to a choice generator, use this 
 Important note: this works only if the ChoiceGenerator.advance method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
 
 If a different value for the CG (different choice) than the value specified in the default forward trace is used, then the current default forward trace is discarded. If a breakpoint is reached and JPF execution is stopped, then the default forward trace is empty. If the user executes a backward step (over any choice generator), the default trace is created (extended).
+
+TODO explain the different between `*` and `no argument`.
 
 ### used choice_generators
 Syntax: `used choice_generators` or `used cg`
@@ -433,6 +446,3 @@ For each choice generator, the information listed is, in order:
 * Information about the choice generator from `jpf-core`
 * Class name, method name, file name and line number of the instruction that triggered the creation of the choice generator
 * Source line of that instruction, if available
-
-## Undocumented commands
-I still don't know how callbacks work in the grammar.

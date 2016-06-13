@@ -1,1 +1,1 @@
-Introductory materials will be added later on.
+Introductory materials will be created later on, but in July 2016 at the latest.
