@@ -15,20 +15,35 @@ Expressions may have an atomic type or a structured type. To access members of a
 * `#thread[2].#stackFrame[1].p2.left` gives the value of the field `left` of the object in the local variable or parameter `p2` on the second stack frame from the top on the thread with index `2`
 
 TODO add more examples later on
-## Comprehensive list
 
-### Root expressions
+
+## Root expressions
 
 An expression may start with the following:
 
 * `#heap[filter]` to access the heap entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards.
 * `#heap[integer]` to access a Java object at index `integer` on the heap. Integer may be decimal or hexadecimal with prefix `0x`.
-* `#static[---]` TODO
-* `#thread[i]` to access a thread with index `i`
+* `#static[filter]` to access the static array entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards. _This expression is not implemented._
+* `#thread[i]` to access [the thread](#thread) with index `i`
 * `#thread` to access the current thread
 * [a primitive constant](#primitive-constant), such as `2`
 
-If none of these begin the expression, then the current thread is accessed implicitly.
+If none of these begin the expression, then the current [thread](#thread) is accessed implicitly.
+
+## Implicit access
+Because of implicit accessing in both the root expression and the various types, you don't need to type out some parent
+expressions and they will be assumed. Specifically,
+* If there is no root expression, `#thread` (the current thread) is assumed.
+* For threads, if there is no child expression, `#stackFrame` (the topmost stackframe) is assumed.
+
+Thus, if you want to access, say, a local variable named `a` in the the current method, you may write either of the following:
+
+* `#thread.#stackFrame.a`
+* `a`
+
+and you will receive the same result.
+
+## Comprehensive list of expression types
 ### heap entry list
 No members.
 
@@ -36,31 +51,33 @@ Created by the expression `#heap[filter]`, it gives a list of all heap objects, 
 
 ### thread
 Members:
- * `#stackFrame[i]` to access the `i`-th stack frame, where `0` is the topmost stack frame.
- * `#stackFrame` to access the topmost stack frame
- * If no stack frame is specified, the topmost one is accessed implicitly.
+ * `#stackFrame[i]` to access the `i`-th [stack frame](#stack-frame), where `0` is the topmost stack frame.
+ * `#stackFrame` to access the topmost [stack frame](#stack-frame)
+ * If no stack frame is specified, the topmost one is accessed [implicitly](#implicit-access).
 
 A thread may also be printed out on its own.
 
 ### stack frame
 Members:
-* `#stackSlot[i]` to access the Java object at index `i`
-* `#static[--]` TODO
-* `#field[--]` TODO
-* `#outerClass` TODO
-* `#this` TODO
-* `#super` TODO
+* `#stackSlot[i]` to access the Java object at index `i` of the stack frame
+* `#static[i]` TODO
+* `#static` TODO
+* `#field[i]` is an abbreviation of `#this.#field[i]`
+* `#outerClass` is an abbreviation of `#this.#outerClass`
+* `#this` to access the receiver instance. Each stack frame is associated with a method. If it's an instance method, then `#this` will return its receiver instance. If it's not, the expression fails to evaluate.
+* `#super` is an abbreviation of `#this.#super`
 * `name` to access a variable or parameter named `name`
 
 A stack frame may also be printed out on its own.
 ### Java object
 Members:
-* `#static[--]` TODO
-* `#field[--]` TODO
+* `#static[i]` TODO
+* `#static` TODO
+* `#field[i]` TODO
 * `#outerClass` TODO
 * `#this` TODO
 * `#super` TODO
-* `name` to access a field named `name`
+* `name` TODO
 
 A Java object may also be printed out on its own to give its long form description.
 
@@ -89,7 +106,7 @@ string ::= "\""  anyCharacter* "\""
 char ::= "'" anyCharacter "'"
 boolean ::= "true" | "false"
 
-heap-expression ::= "#static" "[" class-name "]" child?
+heap-expression ::= "#static" "[" class-name "]"
                   | "#heap"   "[" class-name "]"
                   | "#heap"   "[" integer "]" child?
 
@@ -104,21 +121,19 @@ stack-frame ::= "#stackFrame" "[" integer "]" "." stack-frame-property
               | stack-frame-property
               | nothing
 
-stack-frame-property ::= stack-frame-slot
+stack-frame-property ::= "#stackSlot" "[" integer "]" child?
+                       | field-index
                        | name
-                       | after-stack-frame
+                       | outer-class
+                       | super
+                       | this
                        | static-expression
 
-stack-frame-slot ::= "#stackSlot" "[" integer "]" child?
-name ::= field-name child?
-
-after-stack-frame ::= field-index | outer-class | super | this
-this ::= "#this" child?
-super ::= #super" child?
-outer-class ::= "#outerClass" child?
 field-index ::= "#field" "[" integer "]" child?
-
-
+name ::= field-name child?
+outer-class ::= "#outerClass" child?
+super ::= #super" child?
+this ::= "#this" child?
 static-expression ::= "#static" "[" integer "]" child?
                     | "#static" child?
 
