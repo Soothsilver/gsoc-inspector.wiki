@@ -26,7 +26,7 @@ An expression may start with the following:
 * `#static[---]` TODO
 * `#thread[i]` to access a thread with index `i`
 * `#thread` to access the current thread
-* a primitive constant, such as `2`.
+* [a primitive constant](#primitive-constant), such as `2`
 
 If none of these begin the expression, then the current thread is accessed implicitly.
 ### heap entry list
@@ -63,3 +63,68 @@ Members:
 * `name` to access a field named `name`
 
 A Java object may also be printed out on its own to give its long form description.
+
+### Primitive constant
+
+A primitive constant may be a boolean (`true` or `false`), a character, a string, a number or `null`.
+
+* The character may be an escape sequence and a string may contain escape sequences.
+* When a string is used in an expression, it is instantiated as a new Java string on the heap of the system under test.
+* The number may end with `f` or `F` to signify it's a `float` or with `l` or `L` to signify it's a `long`. It may be preceded with `+` or `-` to indiciate sign. A floating-point number may be written as though in Java, using the IEEE 754 standard.
+* To use a special floating point value, use the tokens `+NaN`, `-NaN`, `+Infinity`, `-Infinity`, `not-a-number`, `-inf`, `+inf`.
+
+### EBNF grammar
+Note that some of the expressions permitted by this grammar do not make semantic sense.
+
+```EBNF
+root ::= constant |
+         heap-expression |
+         thread-expression
+
+constant ::= boolean | char | number | string | "null"
+string ::= "\""  anyCharacter* "\""
+char ::= "'" anyCharacter "'"
+boolean ::= "true" | "false"
+
+heap-expression ::= "#static" "[" class-name "]" child?
+                  | "#heap"   "[" class-name "]" child?
+                  | "#heap"   "[" integer "]" child?
+
+thread-expression ::= "#thread" "[" integer "]" "." stack-frame
+                    | "#thread" "[" integer "]"
+                    | "#thread" "." stack-frame
+                    | "#thread"
+                    | stack-frame
+
+stack-frame ::= "#stackFrame" "[" integer "]" "." stack-frame-property
+              | "#stackFrame" "." stack-frame-property
+              | stack-frame-property
+              | nothing
+
+stack-frame-property ::= stack-frame-slot
+                       | name
+                       | after-stack-frame
+                       | static-expression
+
+stack-frame-slot ::= "#stackSlot" "[" integer "]" child?
+name ::= field-name child?
+
+after-stack-frame ::= field-index | outer-class | super | this
+this ::= "#this" child?
+super ::= #super" child?
+outer-class ::= "#outerClass" child?
+field-index ::= "#field" "[" integer "]" child?
+
+
+static-expression ::= "#static" "[" integer "]" child?
+                    | "#static" child?
+
+child ::= member-access |
+          array-access
+
+member-access ::= "." member-access-after-dot
+member-access-after-dot ::= field-index | name | outer-class | super | this | static-expression
+
+array-access ::= "[" integer "]"  child?
+
+```
