@@ -21,8 +21,8 @@ TODO add more examples later on
 
 An expression may start with the following:
 
-* `#heap[filter]` to access the heap entry list using the specified filter
-* `#heap[i]` to access a Java object at index `i` on the heap
+* `#heap[filter]` to access the heap entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards.
+* `#heap[integer]` to access a Java object at index `integer` on the heap. Integer may be decimal or hexadecimal with prefix `0x`.
 * `#static[---]` TODO
 * `#thread[i]` to access a thread with index `i`
 * `#thread` to access the current thread
@@ -73,6 +73,9 @@ A primitive constant may be a boolean (`true` or `false`), a character, a string
 * The number may end with `f` or `F` to signify it's a `float` or with `l` or `L` to signify it's a `long`. It may be preceded with `+` or `-` to indiciate sign. A floating-point number may be written as though in Java, using the IEEE 754 standard.
 * To use a special floating point value, use the tokens `+NaN`, `-NaN`, `+Infinity`, `-Infinity`, `not-a-number`, `-inf`, `+inf`.
 
+### Class name
+Some expression require a class name. This means a qualified class name. It may contain alphanumeric characters, a dollar sign and also an _asterisk_ (*). The asterisk is a wildcard that means "any number of characters". A single class name may thus represent multiple classes.
+
 ### EBNF grammar
 Note that some of the expressions permitted by this grammar do not make semantic sense.
 
@@ -87,7 +90,7 @@ char ::= "'" anyCharacter "'"
 boolean ::= "true" | "false"
 
 heap-expression ::= "#static" "[" class-name "]" child?
-                  | "#heap"   "[" class-name "]" child?
+                  | "#heap"   "[" class-name "]"
                   | "#heap"   "[" integer "]" child?
 
 thread-expression ::= "#thread" "[" integer "]" "." stack-frame
