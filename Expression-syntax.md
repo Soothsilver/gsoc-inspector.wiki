@@ -58,28 +58,33 @@ Members:
 A thread may also be printed out on its own.
 
 ### stack frame
+Each stack frame has an _associated method_ which is the method that it's running. A stack frame's associated method cannot change during execution. (If the method calls another method, a new stack frame is created.)
+
 Members:
 * `#stackSlot[i]` to access the Java object at index `i` of the stack frame
-* `#static[i]` TODO
-* `#static` TODO
+* `#static[i]` to access the `i`-th static field (zero-based index) of the associated method's class.
+* `#static` to access the static representation of the associated method's class
 * `#field[i]` is an abbreviation of `#this.#field[i]`
 * `#outerClass` is an abbreviation of `#this.#outerClass`
-* `#this` to access the receiver instance. Each stack frame is associated with a method. If it's an instance method, then `#this` will return its receiver instance. If it's not, the expression fails to evaluate.
+* `#this` to access the receiver instance. Each stack frame is associated with a method. If it's an instance method, then `#this` will return its receiver instance. If it's not, the expression fails to evaluate
 * `#super` is an abbreviation of `#this.#super`
-* `name` to access a variable or parameter named `name`
+* `name` to access a variable or parameter named `name` or an instance field of the receiver instance or a static field of the associated method's class
 
 A stack frame may also be printed out on its own.
 ### Java object
 Members:
-* `#static[i]` TODO
-* `#static` TODO
-* `#field[i]` TODO
-* `#outerClass` TODO
-* `#this` TODO
-* `#super` TODO
-* `name` TODO
+* `#static[i]` to access the `i`-th static field (zero-based index) of the object
+* `#static` to access the static representation of the object
+* `#field[i]` to access the `i`-th instance field (zero-based index) of the object
+* `#outerClass` to access the outer class (TODO there are differences in whether full or static representation is used and whether it's a `static` inner class or not)
+* `#super` returns the same object, except with access restricted to members from the superclass
+* `#this` returns itself; but it fails if the object is a primitive type, an array or a static representation
+* `name` to access a static or instance field named `name` of the object
+* `[i]` to access the `i`-th element of this array; if the object is not an array, it fails
 
 A Java object may also be printed out on its own to give its long form description.
+
+A _static representation_ of an object is also a Java object, except that it can only be used to access static members.
 
 ### Primitive constant
 
