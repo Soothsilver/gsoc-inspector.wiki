@@ -70,7 +70,7 @@ Members:
 * `#outerClass` is an abbreviation of `#this.#outerClass`
 * `#this` to access the receiver instance. Each stack frame is associated with a method. If it's an instance method, then `#this` will return its receiver instance. If it's not, the expression fails to evaluate
 * `#super` is an abbreviation of `#this.#super`
-* `name` to access a variable or parameter named `name` or an instance field of the receiver instance or a static field of the associated method's class
+* `name` to access a variable or parameter named `name` or an instance field of the receiver instance or a static field of the associated method's class; in instance method, the name `this` refers to the same object as the keyword `#this`
 
 A stack frame may also be printed out on its own.
 ### Java object
