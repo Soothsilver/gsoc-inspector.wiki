@@ -43,6 +43,8 @@ Thus, if you want to access, say, a local variable named `a` in the the current 
 
 and you will receive the same result.
 
+Put another way, imagine you are writing a member access expression in a programming language and the only variables in scope are the root expression, the current thread, the current stack frame and "this".
+
 ## Comprehensive list of expression types
 ### heap entry list
 No members.
