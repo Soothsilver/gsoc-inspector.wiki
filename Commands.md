@@ -320,15 +320,22 @@ Undoes the last instruction. Specifically, backtracks through the JPF transition
 ### back_step_over
 Syntax: `back_step_over` or `bso`
 
-TODO
+Undoes instructions on the current and previous source code lines in the current method (all instructions in nested method calls are undone as well). Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the first instruction on the code line just before the current code line.
+
+TODO what if we are at the first code line of a method?
+
 ### back_step_in
 Syntax: `back_step_in` or `bsi`
 
-TODO
+Undoes instructions until one of the following conditions becomes true:
+* It's just before the first instruction of the previous source code line (as though `back_step_over` was executed); or
+* It's just before a method call. In this way, the `back_step_in` command undoes a single method call and stop just before the call.
+
+Implementation-wise, what actually happens is that we backtrack to the beginning of the appropriate transition and then step forward, just like in all the other back-stepping instructions.
 ### back_step_out
 Syntax: `back_step_out` or `bsout`
 
-TODO
+Undoes all instructions that have been executed since this method was entered, backsteps out of the method and then undoes instructions in the parent until it stops at the beginning of the source code line of the callsite.
 ### back_step_transition
 ```
 back_step_transition [scheduling|data|all]
@@ -337,6 +344,8 @@ bst [sched|data|all]
 ```
 
 This command is not yet implemented.
+
+**Note:** Backwards-stepping may be difficult to fully understand in more complex scenarios. See [[Stepping (advanced guide)]] for details.
 
 ## Recording commands
 JPF Inspector allows you to save (record) all commands executed in the current session into a file and replay (re-execute) them later in a batch manner. Recording starts automatically when JPF Inspector starts up and cannot be stopped. Only commands are recorded, not their results, so if configuration changes between the time you recorded a session and between the time you replay it, the results may change as well.
@@ -417,16 +426,13 @@ Syntax:
 choice_generators select [index]
 cg select [index]
 cg select *
-cg select
 ```
 
 When the Inspector asks you to provide a choice to a choice generator, use this command to provide it. Inspector prints the range of possible choices (indexes) and the description of each option. If the default forward trace exists then the choice (value) used in the trace is marked by `*`. If you use the `*` character instead of an index, then this default choice will be selected. If a non-numeric value is selected then JPF stops execution just before the choice is selected and you can execute any other Inspector command. This can be used to disable asking for the choice.
 
-Important note: this works only if the ChoiceGenerator.advance method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
+Important note: this works only if the `ChoiceGenerator.advance` method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
 
 If a different value for the CG (different choice) than the value specified in the default forward trace is used, then the current default forward trace is discarded. If a breakpoint is reached and JPF execution is stopped, then the default forward trace is empty. If the user executes a backward step (over any choice generator), the default trace is created (extended).
-
-TODO explain the different between `*` and `no argument`.
 
 ### used choice_generators
 Syntax: `used choice_generators` or `used cg`
