@@ -28,6 +28,7 @@
   * [Migration from JPF6 to JPF8](Migration)
   * [Naming and Code Style](Naming-and-Code-Style)
   * [Threads in JPF Inspector](Threads)
+  * [Hierarchies](Hierarchies)
   * [Javadoc Class Documentation](Javadoc)
 
 ## Basic information

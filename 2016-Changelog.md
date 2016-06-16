@@ -4,3 +4,7 @@ The following features were implemented in the 2016 update:
   * Specification: https://docs.google.com/document/d/1cfvHpJrQrf4hrAMdC8PskE3PHAMMRI9R02EqVjrjHiU/edit?usp=sharing
 
 TODO list others
+
+The following bugs were fixed in the 2016 update:
+
+TODO maybe list, maybe scrap
