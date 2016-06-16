@@ -16,6 +16,10 @@
   * [Expression Syntax](Expression-syntax)
   * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
   * [Stepping (advanced guide)](Stepping-(advanced-guide))
+  * Extensibility
+    * [Aliases](Aliases)
+    * [Custom Hit Conditions](Custom-Hit-Conditions)
+    * [Custom Commands](Custom-Commands)
 * *Internal Documentation*
   * [History](History)
   * [JPF Startup sequence](JPF Startup)

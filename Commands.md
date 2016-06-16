@@ -232,7 +232,8 @@ You may set zero or more properties for each breakpoint. A single property may n
   * `hit_count < [maximum]` will trigger if the breakpoint was hit less than `maximum` times.
   * You may also use `hc` instead of `hit_count`.
   * `[minimum] <= hc <= [maximum]` will trigger if the breakpoint was hit at least `minimum` and at most `maximum` times. Other combinations of operators are also possible. Only `<=` and `<` are valid operators.
-  * This hit count checks considers the path hit count only.
+  * This hit count checks considers the path hit count only. See [[Breakpoints (advanced guide)]] for details.
+  * Note that hit counts will still be incremented if the hit condition is met. The hit count check merely prevents the action (breaking/logging) from being performed.
 
 Examples:
 ```
