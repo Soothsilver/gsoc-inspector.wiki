@@ -38,3 +38,39 @@ An identifier of a method.
 A filename, relative or absolute. May contain alphanumeric characters, a dot, any slash, the colon (for drive letters), a dollar sign and also an _asterisk_ (*). The asterisk is a wildcard that means "any number of characters". A single file name may represents multiple files.
 ### class name
 A class identifier (may be qualified).  May contain alphanumeric characters, a dollar sign and also an _asterisk_ (*). The asterisk is a wildcard that means "any number of characters". A single class name may represent multiple classes.
+
+### EBNF syntax
+This section may become outdated.
+
+```EBNF
+hit-condition ::= atomic-hit-condition
+                | hit-condition "and" hit-condition
+                | hit-condition "or" hit-condition
+
+atomic-hit-condition ::=
+  GARBAGE_COLLECTION "=" ("begin" | "end" | "all" | "both")
+| CHOICE_GENERATOR "=" ("data" | "scheduling" | "sched" | "both" | "all")
+| INSTRUCTION_TYPE "=" instruction-type
+| POSITION "=" filename ":" integer
+| PROPERTY_VIOLATED
+| THREAD_SCHEDULED "=" ("in" | "out" | "both" | "all")
+| THREAD_SCHEDULED "=" ("in" | "out" | "both" | "all") ":" thread-index
+| field-accessor "=" class-name ":" field-name
+| METHOD_INVOKE "=" class-name ":" method-name
+| OBJECT_CREATED "=" class-name
+| OBJECT_RELEASED "=" class-name
+| EXCEPTION_THROWN "=" class-name
+| expression relational-operator expression
+| "(" hit-condition ")"
+| custom-hit-condition-name "(" arguments ")"
+
+Intentionally undocumented hit conditions:
+| STATE_ADVANCED
+| STEP_IN
+| STEP_OVER
+| STEP_OUT THREAD "=" thread-index STACK_FRAME "=" stack-frame-index
+| SPECIFIC_INSTRUCTION THREAD "=" thread-index INSTRUCTION "=" class-name ":" method-name ":" instruction-index HIT_COUNT "=" integer
+| ASSERT "(" filename ":" line-number ")" "(" hit-condition ")"
+
+field-accessor ::= FIELD_WRITE | FIELD_READ | FIELD_ACCESS
+```

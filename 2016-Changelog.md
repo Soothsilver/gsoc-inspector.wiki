@@ -5,6 +5,6 @@ The following features were implemented in the 2016 update:
 
 TODO list others
 
-The following bugs were fixed in the 2016 update:
+The following bugs were fixed in the 2016 update, among others:
 
-TODO maybe list, maybe scrap
+* _b_ could not be used as an identifier in expressions
