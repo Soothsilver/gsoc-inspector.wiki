@@ -322,20 +322,26 @@ Syntax: `back_step_over` or `bso`
 
 Undoes instructions on the current and previous source code lines in the current method (all instructions in nested method calls are undone as well). Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the first instruction on the code line just before the current code line.
 
-TODO what if we are at the first code line of a method?
+If prior to the back step, execution is stopped at the first code line of a method, then the command executes as though `back_step_out` was executed.
+
+TODO what if we are in a method without source code? (general for all stepping commands)
 
 ### back_step_in
 Syntax: `back_step_in` or `bsi`
 
-Undoes instructions until one of the following conditions becomes true:
-* It's just before the first instruction of the previous source code line (as though `back_step_over` was executed); or
-* It's just before a method call. In this way, the `back_step_in` command undoes a single method call and stop just before the call.
+Undoes all instructions on the current line, then undoes instructions on the previous code line in the same method until it backtracks into a method call, in which case it stops just before the called method's return instruction.
 
-Implementation-wise, what actually happens is that we backtrack to the beginning of the appropriate transition and then step forward, just like in all the other back-stepping instructions.
+If no method call occurs on the previous code line, the command behaves as `back_step_over`.
+
+If there is no previous code line (because prior to the back step, execution is stopped at the first code line of a method), the command behaves as `back_step_out`.
+
+Implementation-wise, what actually happens is that we backtrack to the beginning of the appropriate transition and then step forward until we reach the return instruction, just like in all the other back-stepping instructions.
+
 ### back_step_out
 Syntax: `back_step_out` or `bsout`
 
 Undoes all instructions that have been executed since this method was entered, backsteps out of the method and then undoes instructions in the parent until it stops at the beginning of the source code line of the callsite.
+
 ### back_step_transition
 ```
 back_step_transition [scheduling|data|all]
