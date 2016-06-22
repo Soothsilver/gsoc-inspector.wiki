@@ -22,3 +22,9 @@ The above only applies to forward stepping. Breakpoints cannot be hit while back
 The default forward trace represents the longest program trace in the system under test (SuT) which JPF Inspector recently traversed during backward stepping. It is a suffix of the current program trace that leads to the state where backward stepping has been started. The default forward trace should help users to find the state where JPF has been stopped and where the inspecting started.
 
 Choices in the default forward trace are provided to the user, if the choice generator asking mode is enabled. Choices are used directly if the user does not specify values of the CG (e.g., when the CG print-only mode is used or during forward stepping).
+
+TODO explain better
+
+### Limitations
+
+Back-stepping through the throwing of exceptions is limited. You can always use the simple `back_step_instruction` command to step back, but the commands that require knowledge of the call stack (`back_step_over`, `back_step_in` and `back_step_out`) will fail to work when backtracking through the throwing of an exception is attempted.
