@@ -331,7 +331,7 @@ Syntax: `back_step_in` or `bsi`
 
 Undoes all instructions on the current line, then undoes instructions on the previous code line in the same method until it backtracks into a method call, in which case it stops just before the called method's return instruction.
 
-If no method call occurs on the previous code line, the command behaves as `back_step_over`.
+If no method call occurs on the previous code line, the command behaves as `back_step_over`. Method calls that occur on the current code line are ignored.
 
 If there is no previous code line (because prior to the back step, execution is stopped at the first code line of a method), the command behaves as `back_step_out`.
 
