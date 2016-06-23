@@ -28,4 +28,4 @@ search.classwrapped=gov.nasa.jpf.search.RandomSearch
 Unless you are a JPF Inspector maintainer, you probably won't need to worry about these configuration properties:
 
 * **Classpath loading**: I don't fully understand this myself.
-* **Shell panel section**: Adds the `gov.nasa.jpf.inspector.frontends.jpfshell.JPFShellInspectorPanel` as a panel to the JPF Shell.
+* **Shell panel section**: Adds the `gov.nasa.jpf.inspector.frontends.jpfshell.InspectorPrimaryConsolePanel` as a panel to the JPF Shell.
