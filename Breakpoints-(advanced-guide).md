@@ -30,6 +30,8 @@ A breakpoint may be in one of three states (its state may be specified in the `c
 * `log` which means that execution won't be stopped, but information about the hit will be printed to the Inspector console; hit counts will be updated, though
 * `disable` (`dis`) which means that the breakpoint's hit counts are still being updated but that the user won't be informed when the breakpoint hits and execution will continue as normal
 
+It is possible to change a breakpoint's state using the command `change breakpoint`.
+
 ### Ignored hits
 
 In the configuration files, you may set up "ignored classes" (see [[JPF Inspector Configuration]]). If a breakpoint hit condition would be true inside one of these ignored classes, then the hit is totally ignored and not even hit counts are incremented.

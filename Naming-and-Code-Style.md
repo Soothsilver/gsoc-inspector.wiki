@@ -2,6 +2,11 @@
 This project should be referenced as "JPF Inspector" or "the Inspector", not simply "Inspector" nor "the JPF Inspector".
 JPF itself should be referenced as "JPF" or "jpf-core" or "Java Pathfinder" as appropriate to cause the least confusion.
 
+* JPF Inspector, the Inspector: this entire extension
+* The Inspector console: the shell tab that displays information from the Inspector and accepts commands from the user
+* The Inspector server, the Inspector client, the Inspector front-end: components of JPF Inspector
+
+
 ## Coding conventions
 
 JPF Inspector is using JPF's coding conventions. These are:
