@@ -9,11 +9,19 @@ You may use the following hit conditions in your expressions. Much like with com
 
 See sections below for explanation of `[class name]` ,`[field name]`, `[method name]`  and `[filename]`.
 
+The following list describes when exactly each hit condition triggers:
+
+* `[hitcondition] and [hitconditoon]`: When both specified hit conditions trigger. The operator is short-circuiting and right-associative.
+* `[hit condition] or [hit condition]`: When any specified hit condition triggers. The operator is short-circuiting and right-associative.
+* `property_violated` (`pv`) : Whenever a JPF property becomes violated. This happens after a transition, after state is advanced.
+* `position = [filename]:[line number]` (`pos`): When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will match `examples.AnExample.java`.
+
+
 | Hit Condition Syntax | Abbreviated Form | Trigger |
 | -------------------- | ---------------- | ----------- |
 | [hit condition] and [hit condition] | | When both specified hit conditions trigger. The operator is short-circuiting and right-associative. |
 | [hit condition] or [hit condition] | | When any specified hit condition triggers. The operator is short-circuiting and right-associative. |
-| property_violated | pv | Whenever a JPF property becomes violated. |
+| property_violated | pv | Whenever a JPF property becomes violated.
 | position = [filename] : [line number] | pos  | When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will match `examples.AnExample.java`. |
 | field_access = [class name] : [field name] | fa | When this field, of any instance of the class, is about to be referenced. |
 | field_read = [class name] : [field name] | fr | When the program is about to read this field, of any instance of the class. |
