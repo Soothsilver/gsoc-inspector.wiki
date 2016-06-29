@@ -472,6 +472,27 @@ Using this command is equivalent to using `create breakpoint pos=[filename:line]
 
 ## Choice generators
 You may use JPF Inspector to manipulate choice generators.
+
+### disable thread
+Syntax:
+```
+disable thread [index]
+enable thread [index]
+dis t [index]
+en ti [index]
+```
+Suppresses a thread from being eligible for scheduling or reenables its scheduling.
+
+All thread begin _non-suppressed_. Disabling a thread _suppresses_ it. Enabling a thread removes its suppression.
+
+If a choice generator would schedule a suppressed thread to run, instead it skips that thread and schedules a different thread. If there is no other thread it can schedule, it backtracks, possibly even back to the root choice generator.
+
+It is possible to suppress the thread that is currently active. In that case, the thread will continue execution until it reaches the next scheduling choice generator.
+
+Back-stepping through a choice generator does not affect the suppression status of threads.
+
+Suppression status belongs to a thread index, not to the thread itself. Normally, there is no difference, but if the configuration option `vm.reuse_tid` is set to `true`, you would note that all threads sharing the same thread ID will share suppression status.
+
 ### enable choice_generators
 Syntax:
 
