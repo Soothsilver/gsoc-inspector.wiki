@@ -13,6 +13,8 @@ The following list describes when each hit condition triggers.
 
 If a hit condition is marked _delayed_, it means that it won't actually stop execution until the next instruction would be about to be executed. When a delayed hit condition's trigger event occurs, this is remembered and when next an instruction would be executed, execution is stopped instead.
 
+ It is possible for multiple breakpoints to trigger at the same event, or, if multiple events happen between the first breakpoint hit and the subsequent instruction execution, even the same breakpoint may hit multiple times. In this case, all such breakpoints are hit and their notification action is performed, but execution is stopped only once.
+
 * `[hitcondition] and [hitconditoon]`: When both specified hit conditions trigger. The operator is short-circuiting and right-associative. D
 * `[hit condition] or [hit condition]`: When any specified hit condition triggers. The operator is short-circuiting and right-associative.
 * `property_violated` (`pv`) : Whenever a JPF property becomes violated. This happens after a transition, after state is advanced. Delayed.
