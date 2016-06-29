@@ -20,3 +20,7 @@ These are the primary ones:
 
 * **ProgramStateEntry:** This is common to both client and server and contains nearly the fully evaluated result. Properties of this abstract class and its subclasses are mostly strings, ready to be printed to the console. ProgramStateEntry objects are instantiated by `getResultExpression` of nodes of the second hieararchy.
 * `ProgramStateEntry` instances are printed to the console using the visitor found in the `CmdPrint` command.
+
+## Program State Explorer Hierarchy
+
+This is a completely separate hierarchy from the three primary ones and is used for the graphical tree view of program state in the Swing GUI.

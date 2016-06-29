@@ -162,7 +162,6 @@ The following information is printed about the instruction:
 * Line of Java source code
 * Class, method, bytecode instruction offset and bytecode instruction name
 
-###
 ## Execution commands
 ### quit
 Syntax: `quit` or `exit`
@@ -212,6 +211,23 @@ run
 print #stackFrame
 ```
 the `print` may be run before the breakpoint is hit which is not what you usually want. By putting the `wait` command between `run` and `print`, you may prevent that.
+
+### finish
+Syntax: `finish`
+
+Blocks the command console until JPF fully terminates. This is a variant of the command `wait` except that you are guaranteed that when it returns, the VerifyCommand is not running.
+
+### terminate
+Syntax: `terminate`
+
+Terminates the running JPF thread but does not close the current shell. Breakpoints will persist.
+
+You may then execute `run` again to restart JPF.
+
+
+
+
+## Breakpoint-related commands
 ### create breakpoint
 Syntax: 
 ```
@@ -272,6 +288,22 @@ delete breakpoint [identification number]
 del bp [identification number]
 ```
 Deletes the breakpoint with the specified identification number. You may learn identification numbers of breakpoints by using the `show breakpoint` command. Deleting a breakpoint will _not_ change the identification numbers of other breakpoints.
+
+### change breakpoint
+Syntax:
+```
+enable breakpoint [id]
+disable breakpoint [id]
+change breakpoint [id] state = [enable/disable/log]
+change bp [id] state = [en/dis/log]
+en bp [id]
+dis bp [id]
+```
+
+Changes the state of a breakpoint. The commands `enable breakpoint` and `disable breakpoint` and their abbreviated forms, function the same way as `change breakpoint [id] state = [enable/disable]`.
+
+See the documentation for [create breakpoint](#create-breakpoint) for more information on breakpoint states.
+
 ## Single-stepping-related commands
 Using JPF Inspector, you may step through a paused program as you would with `gdb`.
 
@@ -279,7 +311,7 @@ However, because JPF itself does backtracking to explore all program states, thi
 
 In particular, note that forward-stepping and backwards-stepping instructions are not entirely complementary and if you execute `step_over` followed by `back_step_over`, you may end up at a different code location.
 
-For all stepping commands, you may specify a number of repetitions. For example, if you want to skip the next five instructions, use the command `step_instruction 5`. That has the same effect as executing `step_instruction` five times except that the console will wait for the previous step to be completed before requesting another. This possibility of repetition is omitted from syntax descriptions below but it is possible to use it with all ten stepping commands (including backwards stepping).
+For most stepping commands, you may specify a number of repetitions. For example, if you want to skip the next five instructions, use the command `step_instruction 5`. That has the same effect as executing `step_instruction` five times except that the console will wait for the previous step to be completed before requesting another. This possibility of repetition is omitted from syntax descriptions below but it is possible to use it with all nine basic stepping commands (including backwards stepping).
 
 
 ### step_instruction
@@ -313,43 +345,82 @@ st [sched|data|all]
 Resumes execution until it reaches a choice generator of the specified type, then stops just after the choice generator makes a choice. If the type was not specified, `all` is implied, i.e. it will stop after any choice generator.
 
 See [http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator](http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator) for more information on choice generators.
+
+TODO check this
 ### back_step_instruction
 Syntax: `back_step_instruction` or `bsins`
 
-Undoes the last instruction. Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the last instruction that was executed.
+Undoes the last instruction in this thread. Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the last instruction that was executed in this thread.
 ### back_step_over
 Syntax: `back_step_over` or `bso`
 
 Undoes instructions on the current and previous source code lines in the current method (all instructions in nested method calls are undone as well). Specifically, backtracks through the JPF transition path and then re-executes transitions until it stops just before the first instruction on the code line just before the current code line.
 
-If prior to the back step, execution is stopped at the first code line of a method, then the command executes as though `back_step_out` was executed.
-
-TODO what if we are in a method without source code? (general for all stepping commands)
+If prior to the back step, execution is stopped at the first code line of a method, then the command will also backtrack through the callsite's entire line and stop at the beginning of the callsite line.
 
 ### back_step_in
 Syntax: `back_step_in` or `bsi`
 
-Undoes all instructions on the current line, then undoes instructions on the previous code line in the same method until it backtracks into a method call, in which case it stops just before the called method's return instruction.
+Undoes all instructions on the current line (method calls that occur on this code line are ignored).
 
-If no method call occurs on the previous code line, the command behaves as `back_step_over`. Method calls that occur on the current code line are ignored.
+Then undoes instructions on the previous code line, in the same method or in its caller, until it backtracks into a method call, in which case it stops just before the called method's return instruction.
 
-If there is no previous code line (because prior to the back step, execution is stopped at the first code line of a method), the command behaves as `back_step_out`.
+If no method call occurs on the previous code line, the command behaves as `back_step_over`.
 
 Implementation-wise, what actually happens is that we backtrack to the beginning of the appropriate transition and then step forward until we reach the return instruction, just like in all the other back-stepping instructions.
 
 ### back_step_out
 Syntax: `back_step_out` or `bsout`
 
-Undoes all instructions that have been executed since this method was entered, backsteps out of the method and then undoes instructions in the parent until it stops at the beginning of the source code line of the callsite.
+Undoes all instructions that have been executed since this method was entered, backsteps out of the method and then stops just before the instruction that called the method.
+
+This is a reversal from how this command was previously documented, but not from how it was implemented.
 
 ### back_step_transition
+Syntax:
 ```
 back_step_transition [scheduling|data|all]
 back_step_transition
 bst [sched|data|all]
 ```
 
-This command is not yet implemented.
+Undoes all instructions until it reaches the instruction that started the last transition that began with a choice generator of the specified kind. Execution will break at the bottom half of the first instruction of the current transition, with the same choice made at the choice generator as previously.
+
+If the current transition started with a choice generator of the specified kind, then only the current transition will be backtracked.
+
+__Unlike other backstepping commands__, even transitions in threads other than the current thread are considered.
+
+This command is not repeatable, unlike other back-stepping commands, as executing `back_step_transition` multiple times would do nothing.
+
+### back_breakpoint_hit
+Syntax: `back_breakpoint_hit` or `bbhit`
+
+Undoes all instructions until it reaches the step, identified by an instruction and a transition, during which the last breakpoint was hit. Execution breaks just before that instruction.
+
+It is possible that such a step does not exist. For example, perhaps no breakpoint was yet hit. Or, the last breakpoint was already backtracked through and its step is not in the transition path. In that case, this command fails.
+
+This command is not repeatable, as executing `back_breakpoint_hit` a second time would always fail (because we would then be right before the breakpoint that was last hit.
+
+Only user-specified breakpoints count for this purpose. "Hidden" breakpoints created by stepping commands are ignored.
+
+The system does not maintain a stack of hit breakpoints - only the single breakpoint that was hit last is remembered.
+
+__Unlike other backstepping commands__, even transitions in threads other than the current thread are considered.
+
+This command will always stop at the beginning of the instruction that was the program counter when the last breakpoint was hit, even when that wouldn’t make sense considering the hit condition.
+
+### back_field_access
+Syntax:
+```
+back_field_access [class name] : [field name]
+bfa [class name] : [field name]
+```
+
+Undoes all instructions until it reaches the GETFIELD, PUTFIELD, GETSTATIC or PUTSTATIC instruction inside which a choice generator was triggered. Then execution breaks at the instruction that immediately follows the field instruction, using the same choice as before.
+
+This command is not repeatable, unlike other back-stepping commands, as executing `back_field_access` multiple times would do nothing.
+
+
 
 **Note:** Backwards-stepping may be difficult to fully understand in more complex scenarios. See [[Stepping (advanced guide)]] for details.
 

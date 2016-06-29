@@ -19,3 +19,7 @@ JPF Inspector is using JPF's coding conventions. These are:
 * all public class and method declarations have preceding Javadoc comments
 * we use camelCase instead of underscore_names for identifiers
 * type names are upper case
+
+In addition,
+
+* use correct grammar; some functionality can get really complex and a single missing word can change the meaning of the method and then it's hard to understand

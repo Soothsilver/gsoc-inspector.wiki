@@ -10,7 +10,7 @@ Unlike traditional debuggers where breakpoints are mostly associated with a line
 
 For most hit conditions, the breakpoint stops the program _just before_ the event that triggers it. For example, if you use the `instruction_type` hit condition, it stops _before_ the instruction of the specified type (this is a reversal from how JPF Inspector worked before the 2016 update).
 
-Some hit conditions, however, hit only after the event. For example, `object_created` stops execution just _after_ the new instance is created.
+Some hit conditions, however, hit only after the event. For example, `object_created` stops execution _after_ the new instance is created. In these cases, execution is stopped _just before_ the next instruction that would be executed, in any thread, _after_ the triggering event occurs.
 
 ### Hit count
 
@@ -19,8 +19,6 @@ In traditional debuggers, each breakpoint has an associated _hit count_ which is
 JPF Inspector breakpoints also have a hit counter but they have two of them:
 * the __path hit count__ behaves as hit counters in ordinary debuggers and limits related to hit count use this hit counter; i.e. the "hit count check" in the command `create breakpoint` uses this counter. JPF may backtrack through a breakpoint, in which case the path hit count is _decremented_.
 * the __total hit count__ is the total number of times this breakpoint was hit while this instance of JPF Inspector was running; it maintains its value even through backtracking, and it maintains its value even through multiple `run` commands that rerun JPF. Total hit count is informational only and you cannot set any conditions related to it.
-
-TODO check that this is indeed true
 
 ### Breakpoint actions
 

@@ -11,6 +11,12 @@ The same applies to other pairs of backward and forward stepping commands. If th
 
 A step always stops execution just before an instruction, much like the majority of breakpoint hit conditions. A stepping command will _always_ move the program execution at least by one instruction forwards or backwards. **This is a reversal from how JPF Inspector worked previously.**
 
+### Current thread only
+
+For most backstepping commands, only the transitions where the current thread is the executing thread are considered. It is impossible to break during the execution of a different thread when using these commands.
+
+`back_step_transition` is a notable exception to this rule.
+
 ### Interaction with breakpoints
 
 Also note that, implementation-wise, stepping is implemented as breakpoints. That is to say, when you perform a step, what actually happens is that an internal breakpoint is created at a position where the step would end, then execution is resumed. The breakpoint is erased once it's reached. This means, however, that if there is a user-defined breakpoint between your current position and the position the user wishes to step to, the breakpoint will arrest the move and stop in the middle of the step -- and the internal breakpoint will _not_ be erased!
@@ -28,3 +34,7 @@ TODO explain better
 ### Limitations
 
 Back-stepping through the throwing of exceptions is limited. You can always use the simple `back_step_instruction` command to step back, but the commands that require knowledge of the call stack (`back_step_over`, `back_step_in` and `back_step_out`) will fail to work when backtracking through the throwing of an exception is attempted.
+
+### When source code is unavailable
+
+Some stepping commands, such as `step_over` or `back_step_over` require some instructions to have an associated source file in order to check what line they are on. Their behavior is undefined for situations where the source code is not available.

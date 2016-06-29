@@ -13,8 +13,8 @@ Expressions may have an atomic type or a structured type. To access members of a
 * `#heap[424]` gives the object on the heap with index 424
 * `#heap[0xFF]` gives the object on the heap with index 256
 * `#thread[2].#stackFrame[1].p2.left` gives the value of the field `left` of the object in the local variable or parameter `p2` on the second stack frame from the top on the thread with index `2`
-
-TODO add more examples later on
+* `local_array[4]` gives the object at index `4` of the local variable `local_array` that is of an array type
+* `#this.#field[2]` gives the value of the instance field with index `2` of the receiver object of the currently executed method
 
 
 ## Root expressions
@@ -101,7 +101,7 @@ A primitive constant may be a boolean (`true` or `false`), a character, a string
 Some expression require a class name. This means a qualified class name. It may contain alphanumeric characters, a dollar sign and also an _asterisk_ (*). The asterisk is a wildcard that means "any number of characters". A single class name may thus represent multiple classes.
 
 ### EBNF grammar
-Note that some of the expressions permitted by this grammar do not make semantic sense.
+Note that some of the expressions permitted by this grammar do not make semantic sense. Also note that this grammar may become out-of-sync with the actual grammar.
 
 ```EBNF
 root ::= constant |
