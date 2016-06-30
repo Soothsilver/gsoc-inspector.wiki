@@ -19,7 +19,6 @@
   * GUI
     * [Panel: Console](Console-Panel)
     * [Panel: Breakpoint Manager](Breakpoint-Manager-Panel)
-
   * Extensibility
     * [Aliases](Aliases)
     * [Custom Hit Conditions](Custom-Hit-Conditions)
