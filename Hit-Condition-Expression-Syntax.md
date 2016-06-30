@@ -15,7 +15,7 @@ If a hit condition is marked _delayed_, it means that it won't actually stop exe
 
  It is possible for multiple breakpoints to trigger at the same event, or, if multiple events happen between the first breakpoint hit and the subsequent instruction execution, even the same breakpoint may hit multiple times. In this case, all such breakpoints are hit and their notification action is performed, but execution is stopped only once.
 
-* `[hitcondition] and [hitconditoon]`: When both specified hit conditions trigger. The operator is short-circuiting and right-associative. D
+* `[hitcondition] and [hitconditoon]`: When both specified hit conditions trigger. The operator is short-circuiting and right-associative.
 * `[hit condition] or [hit condition]`: When any specified hit condition triggers. The operator is short-circuiting and right-associative.
 * `property_violated` (`pv`) : Whenever a JPF property becomes violated. This happens after a transition, after state is advanced. Delayed.
 * `position = [filename]:[line number]` (`pos`): When the first instruction on the given line is about to be executed. Note that the filename must be full. To avoid the need to write out full package names, you may use the wildcard asterisk. For example, `*AnExample*` will match `examples.AnExample.java`.
