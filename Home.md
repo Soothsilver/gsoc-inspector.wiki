@@ -10,17 +10,19 @@
   * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
   * [Introduction to JPF Inspector](Introduction)
   * [Tutorial: Debugging an example application](Tutorial)
-  * [JPF Inspector Configuration](JPF-Inspector-Configuration)
-  * [Commands Syntax](Commands) (comprehensive list)
-  * [Hit Condition Syntax](Hit-Condition-Expression-Syntax)
+  * [Configuration](JPF-Inspector-Configuration)
+  * [Commands](Commands) (comprehensive list)
+  * [Hit Conditions](Hit-Condition-Expression-Syntax)
   * [Expression Syntax](Expression-syntax)
   * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
   * [Stepping (advanced guide)](Stepping-(advanced-guide))
+  * GUI
+    *
   * Extensibility
     * [Aliases](Aliases)
     * [Custom Hit Conditions](Custom-Hit-Conditions)
     * [Custom Commands](Custom-Commands)
-* *Internal Documentation*
+* *Maintainer Documentation*
   * [History](History)
   * [JPF Startup sequence](JPF Startup)
   * [JPF Inspector Startup sequence](JPF Inspector Startup)
