@@ -1,1 +1,1 @@
-![images/EmptyConsole.png](EmptyConsole.PNG)
+![[EmptyConsole.PNG]]
