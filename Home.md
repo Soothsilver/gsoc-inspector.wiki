@@ -22,6 +22,7 @@
     * [Panel: Breakpoint Manager](Breakpoint-Manager-Panel)
     * [Panel: Explorer](Explorer-Panel)
     * [Panel: Source](Source-Panel)
+    * [Quick Commands](Quick-Commands)
   * Extensibility
     * [Aliases](Aliases)
     * [Custom Hit Conditions](Custom-Hit-Conditions)
