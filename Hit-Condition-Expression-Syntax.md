@@ -29,18 +29,18 @@ If a hit condition is marked _delayed_, it means that it won't actually stop exe
 * `local_write = [name]` (`lw`) : Whe the program is about to write to a local variable with this name.
 * `method_invoke = [class name] : [method name]` (`mi`) : When this method is about to be invoked, regardless of instance. If the call is virtual, then only the method that will actually be entered is considered to be invoked.
  * `instruction_type = [instruction type]` (`inst_type`, `it`) : Whenever an instruction of the specified type is about to be executed. The following instruction types exist:
-   * `any`: any instruction
-   * `invoke/inv`: an invocation instruction (mnemonic starts with INVOKE)
-   * `return/ret`: an instruction that returns from a method
-   * `field_read/fr`: the instructions `GETFIELD` and `GETSTATIC`
-   * `field_write/fw`: the instructions `PUTFIELD` and `PUTSTATIC`
-   * `field_access/fa`: the union of `field_read` and `field_write`
-   * `condition/cond`: an if-condition instruction (mnemonic starts with IF)
-   * `lock`: the instructions `MONITORENTER` and `MONITOREXIT`
-   * `array`: an instruction that accesses an array element
-   * `local_read/lr`: an instruction that reads from a local variable
-   * `local_write/lw`: an instruction that writes to a local variable
-   * `local_access/la`: the union of `local_read` and `local_write`
+    * `any`: any instruction
+    * `invoke/inv`: an invocation instruction (mnemonic starts with  INVOKE)
+    * `return/ret`: an instruction that returns from a method
+    * `field_read/fr`: the instructions `GETFIELD` and `GETSTATIC`
+    * `field_write/fw`: the instructions `PUTFIELD` and `PUTSTATIC`
+    * `field_access/fa`: the union of `field_read` and `field_write`
+    * `condition/cond`: an if-condition instruction (mnemonic starts  with IF)
+    * `lock`: the instructions `MONITORENTER` and `MONITOREXIT`
+    * `array`: an instruction that accesses an array element
+    * `local_read/lr`: an instruction that reads from a local variable
+    * `local_write/lw`: an instruction that writes to a local variable
+    * `local_access/la`: the union of `local_read` and `local_write`
  * `object_created = [class name]` (`oc`): Whenever an instance of this class is constructed. Delayed.
  * `object_released = [class name]` (`or`): Whenever an instance of this class is freed by the garbage collectior. Delayed.
  * `exception_thrown = [class name]` (`et`): Whenever an exception of the specified type is thrown. Delayed.

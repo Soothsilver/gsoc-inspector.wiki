@@ -23,7 +23,7 @@ An expression may start with the following:
 
 * `#heap[filter]` to access the heap entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards.
 * `#heap[integer]` to access a Java object at index `integer` on the heap. Integer may be decimal or hexadecimal with prefix `0x`.
-* `#static[filter]` to access the static array entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards. _This expression is not implemented._
+* `#static[filter]` to access the static array entry list using the specified filter. The filter is a [class name](#class-name) that may include wildcards. _This expression is not implemented. Use the graphical Program State Explorer to view static classes._
 * `#thread[i]` to access [the thread](#thread) with index `i`
 * `#thread` to access the current thread
 * [a primitive constant](#primitive-constant), such as `2`
@@ -78,7 +78,7 @@ Members:
 * `#static[i]` to access the `i`-th static field (zero-based index) of the object
 * `#static` to access the static representation of the object
 * `#field[i]` to access the `i`-th instance field (zero-based index) of the object
-* `#outerClass` to access the outer class (TODO there are differences in whether full or static representation is used and whether it's a `static` inner class or not)
+* `#outerClass` to access the outer class
 * `#super` returns the same object, except with access restricted to members from the superclass
 * `#this` returns itself; but it fails if the object is a primitive type, an array or a static representation
 * `name` to access a static or instance field named `name` of the object
