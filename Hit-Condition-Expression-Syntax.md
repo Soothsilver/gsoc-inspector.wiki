@@ -28,7 +28,7 @@ If a hit condition is marked _delayed_, it means that it won't actually stop exe
 * `local_read = [name]` (`lr`) : When the program is about to read from a local variable with this name.
 * `local_write = [name]` (`lw`) : Whe the program is about to write to a local variable with this name.
 * `method_invoke = [class name] : [method name]` (`mi`) : When this method is about to be invoked, regardless of instance. If the call is virtual, then only the method that will actually be entered is considered to be invoked.
- * `instruction_type = [instruction type]` (`inst_type`, `it`) : Whenever an instruction of the specified type is about to be executed. The following instruction types exist:
+* `instruction_type = [instruction type]` (`inst_type`, `it`) : Whenever an instruction of the specified type is about to be executed. The following instruction types exist:
     * `any`: any instruction
     * `invoke/inv`: an invocation instruction (mnemonic starts with  INVOKE)
     * `return/ret`: an instruction that returns from a method
@@ -41,20 +41,20 @@ If a hit condition is marked _delayed_, it means that it won't actually stop exe
     * `local_read/lr`: an instruction that reads from a local variable
     * `local_write/lw`: an instruction that writes to a local variable
     * `local_access/la`: the union of `local_read` and `local_write`
- * `object_created = [class name]` (`oc`): Whenever an instance of this class is constructed. Delayed.
- * `object_released = [class name]` (`or`): Whenever an instance of this class is freed by the garbage collectior. Delayed.
- * `exception_thrown = [class name]` (`et`): Whenever an exception of the specified type is thrown. Delayed.
- * `thread_scheduled = [in/out/both] : [thread number]` (`ts`): Whenever the specified thread is scheduled in or scheduled out. If the thread number is omitted, then the condition applies to all threads. Delayed - execution will pause just before the first instruction of the new transition.
- * `garbage_collection = [begin/end/both]` (`gc`): Whenever garbage collection begins or ends. Delayed.
- * `choice_generator = [generator type]` (`cg`): Whenever a choice generator of the specified type makes a choice. Delayed. The following types exist:
-   * `data`
-   * `scheduling/sched`
-   * `both/all`
- * `method = [class name] : [method name]`: Whenever an instruction in the specified method of the specified class is about to be executed.
- * `method = [method name]`: Whenever an instruction in the specified method, of any class, is about to be executed.
- * `class = [class name]`: Whenever an instruction in the specified class is about to be executed.
- * `[expression] [operator] [expression]`: Whenever this boolean expression is true. All expressions in [the expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. Delayed if necessary.
- * `[custom name]([arg1], [arg2], ...)`: When the custom hit condition evaluates to `true`. See [Custom Hit Conditions](Custom-Hit-Conditions). Delayed if necessary.
+* `object_created = [class name]` (`oc`): Whenever an instance of this class is constructed. Delayed.
+* `object_released = [class name]` (`or`): Whenever an instance of this class is freed by the garbage collectior. Delayed.
+* `exception_thrown = [class name]` (`et`): Whenever an exception of the specified type is thrown. Delayed.
+* `thread_scheduled = [in/out/both] : [thread number]` (`ts`): Whenever the specified thread is scheduled in or scheduled out. If the thread number is omitted, then the condition applies to all threads. Delayed - execution will pause just before the first instruction of the new transition.
+* `garbage_collection = [begin/end/both]` (`gc`): Whenever garbage collection begins or ends. Delayed.
+* `choice_generator = [generator type]` (`cg`): Whenever a choice generator of the specified type makes a choice. Delayed. The following types exist:
+    * `data`
+    * `scheduling/sched`
+    * `both/all`
+* `method = [class name] : [method name]`: Whenever an instruction in the specified method of the specified class is about to be executed.
+* `method = [method name]`: Whenever an instruction in the specified method, of any class, is about to be executed.
+* `class = [class name]`: Whenever an instruction in the specified class is about to be executed.
+* `[expression] [operator] [expression]`: Whenever this boolean expression is true. All expressions in [the expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. Delayed if necessary.
+* `[custom name]([arg1], [arg2], ...)`: When the custom hit condition evaluates to `true`. See [Custom Hit Conditions](Custom-Hit-Conditions). Delayed if necessary.
 
 ### field name
 An identifier of a field.
