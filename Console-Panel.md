@@ -1,1 +1,1 @@
-![images/EmptyConsole.png](blob/master/img/console.png)
+![images/EmptyConsole.png](blob/master/EmptyConsole.PNG)
