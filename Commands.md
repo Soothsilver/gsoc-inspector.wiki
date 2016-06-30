@@ -190,6 +190,7 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
  * Lossless conversion from ''float'' to ''double'' is automatic, but the other direction is not supported.
  * To assign a new ''float'' constant, use the suffix 'f' after the actual constant (example: ''10.1f'').
  * To assign large numbers to a ''long'' variable, use the suffix 'L' after the constant (example: ''10L'').
+
 #### Examples:
   * `set my_bool = true` assigns constant to a boolean variable.
   * `set my_charArray[10] = 'A'` assigns the character 'A' to the character array at the index 10.

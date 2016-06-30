@@ -66,7 +66,7 @@ A filename, relative or absolute. May contain alphanumeric characters, a dot, an
 A class identifier (may be qualified).  May contain alphanumeric characters, a dollar sign and also an _asterisk_ (*). The asterisk is a wildcard that means "any number of characters". A single class name may represent multiple classes.
 
 ### EBNF syntax
-This section has become outdated. See the actual grammar file for new modifications and additions.
+This section has become outdated. See the actual grammar file for new modifications and additions. Alternatively, the syntax can be reconstructed from the above descriptions which _are_ kept up to date.
 
 ```EBNF
 hit-condition ::= atomic-hit-condition
