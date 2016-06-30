@@ -1,1 +1,1 @@
-[[images/EmptyConsole.png]]
+[[blob/master/images/EmptyConsole.png]]
