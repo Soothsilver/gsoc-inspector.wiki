@@ -10,6 +10,7 @@
   * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
   * [Introduction to JPF Inspector](Introduction)
   * [Tutorial: Debugging an example application](Tutorial)
+  * [How to: Add the Inspector to your application](HowTo-Add-The-Inspector)
   * [Configuration](JPF-Inspector-Configuration)
   * [Commands](Commands) (comprehensive list)
   * [Hit Conditions](Hit-Condition-Expression-Syntax)
@@ -19,6 +20,8 @@
   * GUI
     * [Panel: Console](Console-Panel)
     * [Panel: Breakpoint Manager](Breakpoint-Manager-Panel)
+    * [Panel: Explorer](Explorer-Panel)
+    * [Panel: Source](Source-Panel)
   * Extensibility
     * [Aliases](Aliases)
     * [Custom Hit Conditions](Custom-Hit-Conditions)
