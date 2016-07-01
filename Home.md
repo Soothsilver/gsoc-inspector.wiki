@@ -42,8 +42,8 @@
 
 ### Contact
 
-  * Original author: Pavel Jančík <pavel.jancik at d3s.mff.cuni.cz>
-  * Project mentor: Pavel Parizek <parizek at d3s.mff.cuni.cz>
+  * Original author: Pavel Jančík, pavel.jancik at d3s.mff.cuni.cz
+  * Project mentor: Pavel Parízek, parizek at d3s.mff.cuni.cz
   * 2016 update author: Petr Hudeček, <petrhudecek2010@gmail.com>
 
 
