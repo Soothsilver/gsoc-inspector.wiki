@@ -343,11 +343,10 @@ step_transition [scheduling|data|all]
 step_transition
 st [sched|data|all]
 ```
-Resumes execution until it reaches a choice generator of the specified type, then stops just after the choice generator makes a choice. If the type was not specified, `all` is implied, i.e. it will stop after any choice generator.
+Resumes execution until it reaches a choice generator of the specified type, then stops just after the choice generator makes a choice, i.e. at the bottom half of the instruction that created the choice generator. If the type was not specified, `all` is implied, i.e. it will stop after any choice generator.
 
 See [http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator](http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/choicegenerator) for more information on choice generators.
 
-TODO check this
 ### back_step_instruction
 Syntax: `back_step_instruction` or `bsins`
 
@@ -380,7 +379,8 @@ This is a reversal from how this command was previously documented, but not from
 ### back_step_transition
 Syntax:
 ```
-back_step_transition [scheduling|data|all]
+back_step_transition [scheduling|data|all] [count]
+back_step_transition [count]
 back_step_transition
 bst [sched|data|all]
 ```
@@ -391,8 +391,8 @@ If the current transition started with a choice generator of the specified kind,
 
 __Unlike other backstepping commands__, even transitions in threads other than the current thread are considered.
 
-This command is not repeatable, unlike other back-stepping commands, as executing `back_step_transition` multiple times would do nothing.
-
+You may optionally set a number of transitions to backtrack (`[count]`). By default, this is `1`
+ meaning only the current transaction is backtracked.
 ### back_breakpoint_hit
 Syntax: `back_breakpoint_hit` or `bbhit`
 
@@ -417,11 +417,9 @@ back_field_access [class name] : [field name]
 bfa [class name] : [field name]
 ```
 
-Undoes all instructions until it reaches the GETFIELD, PUTFIELD, GETSTATIC or PUTSTATIC instruction inside which a choice generator was triggered. Then execution breaks at the instruction that immediately follows the field instruction, using the same choice as before.
+Undoes all instructions until it reaches the `GETFIELD`, `PUTFIELD`, `GETSTATIC` or `PUTSTATIC` instruction inside which a choice generator was triggered. Then execution breaks at the bottom half of the field access instruction, using the same choice as before.
 
 This command is not repeatable, unlike other back-stepping commands, as executing `back_field_access` multiple times would do nothing.
-
-
 
 **Note:** Backwards-stepping may be difficult to fully understand in more complex scenarios. See [[Stepping (advanced guide)]] for details.
 
