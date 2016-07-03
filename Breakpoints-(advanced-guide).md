@@ -12,6 +12,11 @@ For most hit conditions, the breakpoint stops the program _just before_ the even
 
 Some hit conditions, however, hit only after the event. For example, `object_created` stops execution _after_ the new instance is created. In these cases, execution is stopped _just before_ the next instruction that would be executed, in any thread, _after_ the triggering event occurs.
 
+There are other ways execution can pause, too; the comprehensive list is:
+* **Breakpoint hit:** This will always leave you just before an instruction, you can perform any actions as normal.
+* **Choice generator prompt:** You can inspect program state using `print` and select a choice using `cg select`. However, at this point, there may not be a valid program counter and back-stepping features will not work.
+* **Break:** The command `break` can stop the program at many points. No stepping commands are guaranteed to work while execution is paused this way.
+
 ### Hit count
 
 In traditional debuggers, each breakpoint has an associated _hit count_ which is the number of times it was triggered. The user may then specify that he or she only wants to be informed when the hit count reaches a specified number, for example.

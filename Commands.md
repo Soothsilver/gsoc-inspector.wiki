@@ -527,9 +527,11 @@ cg select *
 
 When the Inspector asks you to provide a choice to a choice generator, use this command to provide it. Inspector prints the range of possible choices (indexes) and the description of each option. If the default forward trace exists then the choice (value) used in the trace is marked by `*`. If you use the `*` character instead of an index, then this default choice will be selected. If a non-numeric value is selected then JPF stops execution just before the choice is selected and you can execute any other Inspector command. This can be used to disable asking for the choice.
 
-Important note: this works only if the `ChoiceGenerator.advance` method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
+_Note:_ this works only if the `ChoiceGenerator.advance` method is _not_ called outside of the core state space traversal procedure. In particular, calling this method in a custom listener breaks the user selection of next choices.
 
 If a different value for the CG (different choice) than the value specified in the default forward trace is used, then the current default forward trace is discarded. If a breakpoint is reached and JPF execution is stopped, then the default forward trace is empty. If the user executes a backward step (over any choice generator), the default trace is created (extended).
+
+_See also:_ [[Breakpoints (advanced guide)]] for precise details on timing.
 
 ### used choice_generators
 Syntax: `used choice_generators` or `used cg`
