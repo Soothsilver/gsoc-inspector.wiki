@@ -192,8 +192,8 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
  * To assign large numbers to a ''long'' variable, use the suffix 'L' after the constant (example: ''10L'').
 
 #### Examples:
-  * `set my_bool = true` assigns constant to a boolean variable.
-  * `set my_charArray[10] = 'A'` assigns the character 'A' to the character array at the index 10.
+  * `set my_bool = true` assigns `true` to a boolean variable.
+  * `set my_charArray[10] = 'A'` assigns the character `A` to the character array at the index 10.
   * `set my_byte = my_Integer` assigns the current value of the existing variable `my_Integer` of the type `java.lang.Integer` to a byte variable.
   * `set my_const_Object = null` assigns the `null` value to the given reference variable (of any type).
   * `set my_String = "Alf rules"` assigns the given string constant to a string variable.
