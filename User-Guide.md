@@ -1,5 +1,7 @@
 Welcome to JPF Inspector, the debugger designed for debugging applications run using Java Pathfinder!
 
+[[Explorer.png]]
+
 ### JPF Inspector capabilities
 
 If you use JPF with your application, as a model checker, verifier, or otherwise, your application runs under the JPF virtual machine which runs itself on top of the native virtual machine. This prevents normal debuggers from working at all.
@@ -96,7 +98,39 @@ You can drag a tab from the shell out to create a new window. This way, you may 
 
 
 ### Setting breakpoints
-TODO
+Unlike traditional debuggers where you mostly set a breakpoint on a line of code and optionally add some conditions, in JPF Inspector, this kind of breakpoint is merely one of many possible [hit conditions](Hit Condition Expression Syntax).
+
+To set up a breakpoint, use the command [`create breakpoint`](Commands#create-breakpoint), for example:
+
+```
+create breakpoint position=myPackage.myClass:20
+```
+
+which breaks execution at the beginning of the 20th line of the file that contains `myPackage.myClass`.
+
+You can print all breakpoints using [`show breakpoint`](Commands#show-breakpoint) or delete them using [`delete breakpoint`](Commands#delete-breakpoint).
+
+Some more examples of hit conditions include:
+
+* `local_write=val`: breaks when an instruction writes into a local variable named `val`
+* `method_invoke=*:factorial`: breaks when a method named `factorial` is called
+* `thread_scheduled=in:4`: breaks when the thread number 4 is scheduled to run
+* see [the comprehensive list](Hit Condition Expression Syntax) or [create your own](Custom-Hit-Conditions)
+
+Breakpoints support more advanced features, see the documentation of [`create breakpoint`](Commands#create-breakpoint) for details and [[Breakpoints (advanced guide)]] for really advanced features.
+
+### Abbreviations & Help
+Use the command [`help`](Commands#help) to print the syntax of all built-in commands and hit conditions.
+
+All commands and many hit conditions have "abbreviated versions" to save you some typing. For example, instead of
+```
+create breakpoint position=myPackage.myClass:20
+```
+you can also type
+```
+cr bp pos=myPackage.myClass:20
+```
+The `help` command will print the abbreviated forms as well and the [comprehensive list of commands](Commands) also lists each command's abbreviated forms.
 
 ### Exploring program state
 When the debugged program is stopped, you may read the values of variables and fields using the command [`print`](Commands#print) or using the [graphical explorer](Explorer-Panel).
@@ -146,7 +180,30 @@ cmd>print #this.field
 ```
 
 ### Stepping
-TODO
+Using JPF Inspector, you may step forward in the program, instruction by instruction, but not only that - JPF also permits us to support backwards stepping.
+
+By forward stepping, we mean executing until we reach a specified point - the next instruction or the next line, for example - and then stopping.
+
+By backwards stepping, we mean "undoing" recent instructions. Internally, what happens is that the Inspector forces JPF to backtrack the most recent transition (possibly multiple transitions) and then re-executes instruction up until the point towards which we want to backstep.
+
+The following stepping commands exist:
+
+* `step_instruction` to move one instruction forwards
+* `step_in` to enter the next method call
+* `step_over` to move one line forwards
+* `step_out` to complete the current method
+* `step_transition` to complete the current transition
+* `back_step_instruction` to undo one instruction
+* `back_step_in` to return before the last `return` statement
+* `back_step_over` to undo one line
+* `back_step_out` to undo the current method
+* `back_step_transition` to undo the current transition
+* `back_field_access` to step back to where a field was accessed
+* `back_breakpoint_hit` to step back to where last a breakpoint was hit
+
+All of these commands are described in more detail in [a separate page](Commands#Single-stepping) and advanced information on stepping [is also available](Stepping-(advanced-guide)).
+
+Because backwards stepping may be complex to wrap one's head around, you might find it useful to first look at [the tutorial](Tutorial).
 
 ### Conclusion
 This concludes the introductory user guide. In the table of contents at [[Home]], you will find more documentation on various advanced features of JPF Inspector.
