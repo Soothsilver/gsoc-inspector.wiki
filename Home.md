@@ -7,16 +7,16 @@
 
 * *User Documentation*
   * **[User Guide](User-Guide)**
-  * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
-  * [Introduction to JPF Inspector](Introduction)
-  * [Tutorial: Debugging an example application](Tutorial)
-  * [How to: Add the Inspector to your application](HowTo-Add-The-Inspector)
-  * [Configuration](JPF-Inspector-Configuration)
-  * [Commands](Commands) (comprehensive list)
-  * [Hit Conditions](Hit-Condition-Expression-Syntax)
-  * [Expression Syntax](Expression-syntax)
-  * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
-  * [Stepping (advanced guide)](Stepping-(advanced-guide))
+    * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
+    * [Tutorial: Debugging an example application](Tutorial)
+    * [How to: Add the Inspector to your application](User Guide#Launching-JPF-Inspector)
+  * Advanced topics
+    * [Configuration](JPF-Inspector-Configuration)
+    * [Commands](Commands) (comprehensive list)
+    * [Hit Conditions](Hit-Condition-Expression-Syntax)
+    * [Expression Syntax](Expression-syntax)
+    * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
+    * [Stepping (advanced guide)](Stepping-(advanced-guide))
   * GUI
     * [Panel: Console](Console-Panel)
     * [Panel: Breakpoint Manager](Breakpoint-Manager-Panel)
@@ -38,15 +38,13 @@
   * [Hierarchies](Hierarchies)
   * [Javadoc Class Documentation](Javadoc)
 
-## Basic information
-
-### Contact
+## Contact information
 
   * Original author: Pavel Jančík, pavel.jancik at d3s.mff.cuni.cz
   * Project mentor: Pavel Parízek, parizek at d3s.mff.cuni.cz
   * 2016 update author: Petr Hudeček, <petrhudecek2010@gmail.com>
 
 
-### Other repositories
+## Other repositories
 
 The code for the JPF Inspector, as it was at the end of 2011, is available at the Mercurial repository at [http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector](http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector). However, over the summer of 2016, this GitHub repository(`Soothsilver/gsoc-inspector`) is the primary repistory for the project.
