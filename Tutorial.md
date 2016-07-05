@@ -190,7 +190,7 @@ Yes! We moved to the fourth line. Let's switch to the _Source_ panel to confirm 
 
 [[TutorialSource.png]]
 
-As you can see, we have now moved to line 24. The Inspector does not have an easy way to poll arbitrary static objects, but we can use the _Explorer_ tab's _Statics_ node to see that the static field `lock1` was already assigned, but `lock2` not yet:
+As you can see, we have now moved to line 24. The console does not have an easy way to poll arbitrary static objects, but we can use the _Explorer_ tab's _Statics_ node to see that the static field `lock1` was already assigned, but `lock2` not yet:
 
 [[TutorialExplorer.png]]
 
@@ -213,7 +213,7 @@ cmd>show breakpoint
 1 :  state=ENABLED hits=1 hitsTotal=1 field_write=*:lock1
 4 :  state=ENABLED hits=0 hitsTotal=0 instruction_type=condition
 ```
-Notice how `it=cond` expanded to the hit condition's full form `instruction_type=condition`. This hit conditions means "stop just before the next instruction of the specified type" and the type "condition" means "a conditional jump instruction".
+Notice how `it=cond` expanded to the hit condition's full form `instruction_type=condition`. This hit condition means "stop just before the next instruction of the specified type" and the type "condition" means "a conditional jump instruction".
 
 Let's resume execution now:
 

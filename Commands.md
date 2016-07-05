@@ -42,8 +42,10 @@ This page is a comprehensive documentation of all commands of the JPF Inspector 
 
 
 ### General 
-This is a comprehensive list of commands that JPF Inspector knows. 
+This is a comprehensive list of built-in commands that JPF Inspector knows.
 Commands are case-sensitive. All commands are in lower case.
+
+Besides these commands, you may also import your own [custom commands](Custom-Commands).
 
 ### Abbreviations
 Some commands and keywords may be written in several different ways. For example, `create` may also be written `cr` and `breakpoint` may also be written `bp`. If you want to use the command `create breakpoint`, then, you may write any of the following four combinations:
@@ -54,6 +56,13 @@ Some commands and keywords may be written in several different ways. For example
 * `cr bp`.
 
 When such abbreviations are possible for a command, they are listed on a second line in the syntax description in their abbreviated form. Not all possible combinations are written out in this document but all possible abbreviations are mentioned.
+
+### command concatenation operator (`&&`)
+Syntax: `[command1] && [command2]`
+
+Executes `[command1]`, waits until the command is executed, then executes `[command2]`.
+
+ For example, the command `run && wait` starts execution and then prevents you from typing commands until execution stops.
 
 ## Informational commands
 ### hello
@@ -305,6 +314,13 @@ Changes the state of a breakpoint. The commands `enable breakpoint` and `disable
 
 See the documentation for [create breakpoint](#create-breakpoint) for more information on breakpoint states.
 
+### assert
+Syntax: `assert [filename:line] [hit condition]`
+
+Creates a new assertion-style breakpoint. This breakpoint is always enabled and hits at the first instruction on the specified line if the specified hit condition _does not_ hold. Note that pretty much only program state conditions (such as `j < 4`) make sense as a hit condition as most traditional hit conditions will never be met _at the same time_ as the position requirement.
+
+Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
+
 ## Single-stepping-related commands
 Using JPF Inspector, you may step through a paused program as you would with `gdb`.
 
@@ -419,7 +435,7 @@ bfa [class name] : [field name]
 
 Undoes all instructions until it reaches the `GETFIELD`, `PUTFIELD`, `GETSTATIC` or `PUTSTATIC` instruction inside which a choice generator was triggered. Then execution breaks at the bottom half of the field access instruction, using the same choice as before.
 
-This command is not repeatable, unlike other back-stepping commands, as executing `back_field_access` multiple times would do nothing.
+This command is not repeatable, although you can execute it several times in a row.
 
 **Note:** Backwards-stepping may be difficult to fully understand in more complex scenarios. See [[Stepping (advanced guide)]] for details.
 
@@ -453,21 +469,7 @@ record execute [filename]
 rec ex [filename]
 ```
 Loads a recording from the file named [filename] and replays them (executes them) immediately. When all recorded commands are executed, the `record execute` command returns. Some commands, however, are not replayed: the `record save` command is not replayed so that we won't overwrite the recording we are currently replaying; and the `record execute` command is not replayed to avoid infinite loops.
-## Assertion-related commands
-### assertions enable
-Syntax: `assertions enable`
 
-This command is not implemented.
-### assertions disable
-Syntax: `assertions disable`
-
-This command is not implemented.
-### assert
-Syntax: `assert [filename:line] [hit condition]`
-
-Creates a new assertion-style breakpoint. This breakpoint is always enabled and hits at the first instruction on the specified line if the specified hit condition _does not_ hold. Note that pretty much only program state conditions (such as `j < 4`) make sense as a hit condition as most traditional hit conditions will never be met _at the same time_ as the position requirement.
-
-Using this command is equivalent to using `create breakpoint pos=[filename:line] [inverted hit condition]` where `[inverted hit condition]` is a negation of the specified `[hit condition]` except that the breakpoint is marked as an assert and will be displayed as such in the console.
 
 ## Choice generators
 You may use JPF Inspector to manipulate choice generators.
@@ -532,6 +534,11 @@ _Note:_ this works only if the `ChoiceGenerator.advance` method is _not_ called 
 If a different value for the CG (different choice) than the value specified in the default forward trace is used, then the current default forward trace is discarded. If a breakpoint is reached and JPF execution is stopped, then the default forward trace is empty. If the user executes a backward step (over any choice generator), the default trace is created (extended).
 
 _See also:_ [[Breakpoints (advanced guide)]] for precise details on timing.
+
+### show choice_generators
+Syntax: `show choice_generators` or `show cg`
+
+Prints the current notification state for all kinds of choice generators (set using [`enable choice_generators`](Commands#enable-choice_generators)) and also prints the suppression status of all disabled threads (set using [`disable thread`](Commands#disable-thread)).
 
 ### used choice_generators
 Syntax: `used choice_generators` or `used cg`
