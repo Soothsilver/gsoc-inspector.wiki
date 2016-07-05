@@ -262,7 +262,7 @@ cmd>
 ```
 Ok, and what about _Verify Output_?
 ```
-avaPathfinder core system v8.0 (rev 29+) - (C) 2005-2014 United States Government. All rights reserved.
+JavaPathfinder core system v8.0 (rev 29+) - (C) 2005-2014 United States Government. All rights reserved.
 
 
 ====================================================== system under test
