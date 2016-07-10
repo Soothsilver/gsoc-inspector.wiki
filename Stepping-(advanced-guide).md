@@ -40,3 +40,9 @@ Back-stepping through the throwing of exceptions is limited. You can always use 
 ### When source code is unavailable
 
 Some stepping commands, such as `step_over` or `back_step_over` require some instructions to have an associated source file in order to check what line they are on. Their behavior is undefined for situations where the source code is not available.
+
+### When we reach end of execution
+
+It can happen that during forward stepping, JPF backtracks: If it reaches a state from which no more states can be generated (for example, it reaches the program endpoint or it reaches a state that matches and old state), JPF will backtrack.
+
+If this backtracking happens while forward stepping is in progress, JPF Inspector will stop before the first instruction of the first transition after the backtracking completes. Some stepping commands may issue a warning when this happens.

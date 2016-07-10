@@ -9,7 +9,8 @@
   * **[User Guide](User-Guide)**
     * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
     * [Tutorial: Debugging an example application](Tutorial)
-    * [How to: Add the Inspector to your application](User Guide#Launching-JPF-Inspector)
+    * [How-to: Add the Inspector to your application](User Guide#launching-jpf-inspector)
+    * [How-to: Use the Inspector with Symbolic Pathfinder](Attributes-(SPF))
   * Advanced topics
     * [Configuration](JPF-Inspector-Configuration)
     * [Commands](Commands) (comprehensive list)
@@ -17,6 +18,7 @@
     * [Expression Syntax](Expression-syntax)
     * [Breakpoints (advanced guide)](Breakpoints-(advanced-guide))
     * [Stepping (advanced guide)](Stepping-(advanced-guide))
+    * [Attributes and symbolic execution (SPF)](Attributes)
   * GUI
     * [Panel: Console](Console-Panel)
     * [Panel: Breakpoint Manager](Breakpoint-Manager-Panel)
@@ -27,6 +29,7 @@
     * [Aliases](Aliases)
     * [Custom Hit Conditions](Custom-Hit-Conditions)
     * [Custom Commands](Custom-Commands)
+    * [Attribute Adaptors](Attributes-(extensibility))
 * *Maintainer Documentation*
   * [History](History)
   * [JPF Startup sequence](JPF Startup)
@@ -47,4 +50,4 @@
 
 ## Other repositories
 
-The code for the JPF Inspector, as it was at the end of 2011, is available at the Mercurial repository at [http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector](http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector). However, over the summer of 2016, this GitHub repository(`Soothsilver/gsoc-inspector`) is the primary repistory for the project.
+The code for the JPF Inspector, as it was at the end of 2011, is available at the Mercurial repository at [http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector](http://babelfish.arc.nasa.gov/hg/jpf/jpf-inspector). However, over the summer of 2016, this GitHub repository (`Soothsilver/gsoc-inspector`) is the primary repistory for the project.
