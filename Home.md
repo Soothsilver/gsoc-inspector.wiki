@@ -32,6 +32,7 @@
     * [Attribute Adaptors](Attributes-(extensibility))
 * *Maintainer Documentation*
   * [History](History)
+  * [[2016 Changelog]]
   * [JPF Startup sequence](JPF Startup)
   * [JPF Inspector Startup sequence](JPF Inspector Startup)
   * [JPF Inspector Architecture](JPF Inspector Architecture)
