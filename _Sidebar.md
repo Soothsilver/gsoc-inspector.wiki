@@ -1,6 +1,6 @@
 * *User Documentation*
   * **[User Guide](User-Guide)**
-    * [Legacy User Guide](Legacy-User-Guide) (an older version of the guide)
+    * [Legacy User Guide](Legacy-User-Guide)
     * [Tutorial: Debugging an example application](Tutorial)
     * [How-to: Add the Inspector to your application](User Guide#launching-jpf-inspector)
     * [How-to: Use the Inspector with Symbolic Pathfinder](Attributes-(SPF))
