@@ -6,10 +6,10 @@ This page is a comprehensive documentation of all commands of the JPF Inspector 
    * [hello](#hello)
    * [help](#help)
    * [print](#print)
-     * [Interpreting `print` output:](#interpreting-print-output:)
         * [Threads](#threads)
         * [Stack frame](#stack-frame)
         * [Object](#object)
+   * [print_attr](#print_attr)
    * [thread](#thread)
    * [thread_pc](#thread_pc)
 * [Execution commands](#execution-commands)
@@ -18,8 +18,7 @@ This page is a comprehensive documentation of all commands of the JPF Inspector 
    * [continue](#continue)
    * [break](#break)
    * [set](#set)
-     * [Notes:](#notes:)
-     * [Examples:](#examples:)
+   * [set_attr](#set_attr)
    * [wait](#wait)
    * [finish](#finish)
    * [terminate](#terminate)
@@ -102,6 +101,7 @@ The variant without argument, `print`, prints the topmost stack frame of the cur
 
 Depending on the type of the expression's value, the result of this command may be formatted as a thread, a stack frame or an object.
 
+
 #### Interpreting `print` output:
 ##### Threads
 Example command: `print #thread`
@@ -147,6 +147,16 @@ Example output:
 The short-form value of a non-primitive type consists of the classname, the `@` sign and the **decimal** representation of its index on the heap. Thus, for example, `java.util.Hashtable$Entry@321` means an object of type `Hashtable.Entry` that is on the index `321` on the heap, not `0x321`. **This is a reversal from the way it works in JPF proper!** This is to ensure clarity - the Inspector console displays many numbers and this way, all numbers are in decimal.
 
 If you have the short-form value, you may display it in long form by typing the command `print #heap[321]`, where `321` is the object's decimal index on the heap.
+
+##### Attributes
+
+In JPF, [attributes](Attributes) may be associated with a field, an array element or a stack slot. If an attribute is present, the Inspector will print it as well, in addition to the actual value. All attributes will be printed, separated by a comma and enclosed in brackets.
+
+
+### print_attr
+Syntax: `print_attr [expression]`
+
+Works exactly as `print` except that if a field, stack slot or array element has an associated attribute, only the attribute value is displayed and not its concrete value. See also [[Attributes]].
 
 ### thread
 Syntax:
@@ -224,6 +234,22 @@ Evaluates the right-side `[expression]` and assigns its value to the left-side `
   * `set #heap[10].float_val = 3.1415f` assigns the Pi value defined as a float constant to the field `float_val` of the specified heap object.
   * `set my_double = NaN` - the user can assign special values `NaN` (`not-a-number`), `-inf` (`negative_infinity`), and `+inf` (`positive_infinity`) to floating point variables.
 
+### set_attr
+Syntax:
+```
+set_attr [target] = [new-value]
+seta [target] = [new-value]
+```
+
+Clears all attributes of `[target]` and replaces them with a new attribute created from the string `[new-value]`.
+
+The target must be a stack slot, an array element or a field.
+
+The new value is a string that is passed to string-to-attribute converters that parse it to create an attribute object. This object is then set as the new only attribute of the target.
+
+If no converter is capable of performing the conversion, the command fails.
+
+See [[Attributes (extensibility)]] for details.
 ### wait
 Syntax: ```wait```
 

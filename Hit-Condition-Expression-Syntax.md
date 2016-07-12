@@ -53,6 +53,9 @@ If a hit condition is marked _delayed_, it means that it won't actually stop exe
 * `method = [class name] : [method name]`: Whenever an instruction in the specified method of the specified class is about to be executed.
 * `method = [method name]`: Whenever an instruction in the specified method, of any class, is about to be executed.
 * `class = [class name]`: Whenever an instruction in the specified class is about to be executed.
+* `attr_access` (`aa`): See [[Attributes (extensibility)]].
+* `attr_write` (`aw`): See [[Attributes (extensibility)]].
+* `attr_read` (`ar`): See [[Attributes (extensibility)]].
 * `[expression] [operator] [expression]`: Whenever this boolean expression is true. All expressions in [the expression syntax](Expression-syntax) are possible if they evaluate into a value (and not a thread or a stack frame). The following operators are legal: `==`, `!=`, `<`, `<=`, `>`, `>=`. For example, `person.name == "John"` is a valid hit condition. Delayed if necessary.
 * `[custom name]([arg1], [arg2], ...)`: When the custom hit condition evaluates to `true`. See [Custom Hit Conditions](Custom-Hit-Conditions). Delayed if necessary.
 

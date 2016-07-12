@@ -1,4 +1,4 @@
-JPF uses _attributes_ this way:
+JPF uses _attributes_ [this way](http://babelfish.arc.nasa.gov/trac/jpf/wiki/devel/attributes):
 
 > While JPF stores values for operands, local variables and fields very similar to a normal VM, it also features a storage extension mechanism that lets you associate arbitrary objects with stack slots (operands and locals), fields, and whole objects (ElementInfos). The attribute objects can be set/used in native peers or listeners to add state stored/restored information that automatically follows the data flow.
 
