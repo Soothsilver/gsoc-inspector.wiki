@@ -24,6 +24,7 @@ There were many changes during the 2016 update, but these are the major feature 
   * aa, aw, ar
   * not
 * Major additions to user and maintainer documentation
+* Major rework on stepping and breakpoint timing
 
 In addition, we attempted to eliminate all known bugs, including, among others:
 
