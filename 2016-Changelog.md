@@ -36,3 +36,7 @@ JPF Inspector source code was also extensively refactored.
 The original GSoC proposal is at:
 
 * https://docs.google.com/document/d/17rPyo9Wk2hoAw0-PzrKiHEtaoTW_XboXCZiMjEUjZcw/edit?usp=sharing
+
+All commits in this repository are made by Petr Hudeček over the course of Google Summer of Code 2016.
+
+* https://github.com/Soothsilver/gsoc-inspector/commits/master
