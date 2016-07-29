@@ -75,7 +75,9 @@ public class TutorialApplication {
 }
 ```
 ### Setting up
-First, we'll download `jpf-core`, `jpf-shell` and `jpf-inspector` from their respective repositories. Then we'll run `ant build` inside each of them to compile them. We'll also need to create a `site.properties` file as per the user guides. Also, we must make sure that the `TutorialApplication.java` file is in the JPF sourcepath.
+First, we'll download `jpf-core`, `jpf-shell` and `jpf-inspector` from their respective repositories. Then we'll run `ant build` inside each of them to compile them. We'll also need to create a `site.properties` file as per the user guides ([see here](User Guide#launching-jpf-inspector)).
+ 
+ Also, we must make sure that the `TutorialApplication.java` file is in the JPF sourcepath.
 
 Once that is done, we can launch the Inspector using this command:
 

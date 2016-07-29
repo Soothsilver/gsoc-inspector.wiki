@@ -44,7 +44,11 @@ If you want to use the command-line shell and not the graphical shell, use inste
 shell=.inspector.frontends.cmd.CommandLineShell
 target=[your_application_main_class]
 ```
-Then don't forget to build all extensions by running `ant build` inside `jpf-core`, `jpf-shell` and finally `jpf-inspector`. Then, you can start up a debugging session by running a line such as this:
+Then don't forget to build all extensions by running `ant build` inside `jpf-core`, `jpf-shell` and finally `jpf-inspector`.
+ 
+(*Troubleshooting:* It is possible you will encounter compile errors at this point. There are several common causes: your Java minor version might not be compatible with jpf-core; your site.properties file might be set incorrectly; a configuration file or extension is missing or cannot be found by Ant.)
+
+Then, you can start up a debugging session by running a line such as this:
 
 ```
 $ java -jar ./jpf-core/build/RunJPF.jar ./app.jpf
