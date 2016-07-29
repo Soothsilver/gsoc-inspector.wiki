@@ -24,6 +24,7 @@ There were many changes during the 2016 update, but these are the major feature 
   * aa, aw, ar
   * not
 * Major additions to user and maintainer documentation
+* Major rework on stepping and breakpoint timing
 
 In addition, we attempted to eliminate all known bugs, including, among others:
 
@@ -36,3 +37,7 @@ JPF Inspector source code was also extensively refactored.
 The original GSoC proposal is at:
 
 * https://docs.google.com/document/d/17rPyo9Wk2hoAw0-PzrKiHEtaoTW_XboXCZiMjEUjZcw/edit?usp=sharing
+
+All commits in this repository are made by Petr Hudeček over the course of Google Summer of Code 2016.
+
+* https://github.com/Soothsilver/gsoc-inspector/commits/master

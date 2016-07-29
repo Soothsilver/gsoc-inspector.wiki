@@ -213,5 +213,5 @@ This concludes the introductory user guide. In the table of contents at [[Home]]
 Some features you might be interested in are:
 
 * the command [`disable thread`](Commands#disable-thread)
-* [manipulating choice generators](Commnads#Choice-generators)
+* [manipulating choice generators](Commands#Choice-generators)
 * creating your own [aliases](Aliases)
