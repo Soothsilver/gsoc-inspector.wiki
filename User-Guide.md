@@ -13,7 +13,7 @@ This user guide will get you started with basic capabilities of the Inspector. T
 JPF Inspector is platform-independent.
 
 ### Launching JPF Inspector
-First, download the `jpf-inspector` extension and the `jpf-shell` extension that the Inspector depends on ([where are these repositories?](Where-are-repositories.md)).  
+First, download the `jpf-inspector` extension and the `jpf-shell` extension that the Inspector depends on ([where are these repositories?](Where-are-repositories)).  
 
 In your `site.properties` file (see [creating a `site.properties` file](http://babelfish.arc.nasa.gov/trac/jpf/wiki/install/site-properties)), add references to these extensions.
 
