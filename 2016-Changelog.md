@@ -1,4 +1,4 @@
-There were many changes during the 2016 update, but these are the major feature additions:
+This page lists the major additions/changes to JPF Inspector during the 2016 Google Summer of Code period. 
 
 * Extensibility
   * [Custom hit conditions](Custom-Hit-Conditions)
@@ -41,3 +41,5 @@ The original GSoC proposal is at:
 All commits in this repository are made by Petr Hudeček over the course of Google Summer of Code 2016.
 
 * https://github.com/Soothsilver/gsoc-inspector/commits/master
+
+This page must not be renamed, moved or deleted. Its URL is stored with Google Summer of Code websites as a record of what happened during the coding period.
